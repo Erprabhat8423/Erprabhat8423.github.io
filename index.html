@@ -30,10 +30,10 @@ nav.scrolled{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 nav .logo{font-weight:700;text-decoration:none}
 nav .logo span{color:var(--accent)}
-nav ul{display:flex;gap:28px;list-style:none}
+nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;margin-right:18px}
 nav ul a{text-decoration:none;color:var(--mute);font-size:14px;transition:color .2s}
 nav ul a:hover,nav ul a.active{color:var(--text)}
-@media(max-width:720px){nav ul{display:none}}
+@media(max-width:1000px){nav ul{display:none}}
 
 /* hero */
 #hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:64px}
@@ -154,21 +154,106 @@ footer .hero-ctas{justify-content:center}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.ev{opacity:1;transform:none}}
+
+/* ===== add-ons ===== */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));box-shadow:0 0 10px rgba(232,194,74,.6)}
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(54,188,247,.09),transparent 62%);will-change:transform}
+@media (pointer:coarse){.glow{display:none}}
+section,footer{position:relative;z-index:1}
+.kbtn{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:7px;padding:6px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.kbtn:hover{color:var(--text);border-color:var(--accent)}
+.hint{color:var(--mute);font-size:12.5px;margin-top:18px}
+kbd{font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text);background:var(--panel)}
+button.btn{font:inherit;background:transparent;color:var(--text);cursor:pointer}
+button.btn.primary{background:var(--accent);color:#04121b}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.cred,.repo,.skill,.card{background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(54,188,247,.10),transparent 45%)}
+.cred,.repo,.skill,.card{transform-style:preserve-3d;will-change:transform}
+
+.stagger > *{opacity:0;transform:translateY(22px) scale(.97)}
+.stagger.in > *{animation:rise .65s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0) * 40ms)}
+.stagger > .done{opacity:1;transform:none;animation:none}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* simulator */
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(232,194,74,.25)}
+.sim-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sim-bar label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px;margin-left:auto}
+.sim-bar input[type=range]{accent-color:var(--accent);width:110px}
+.status{font-size:12px;color:var(--mute)}
+.status.run{color:#3fb950}.status.bad{color:#ff7b72}
+#simCanvas{display:block;width:100%;height:360px;background:radial-gradient(ellipse at 50% 40%,rgba(54,188,247,.05),transparent 70%)}
+.sim-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sim-stats div{padding:14px 16px;border-right:1px solid var(--line)}
+.sim-stats div:last-child{border-right:0}
+.sim-stats b{display:block;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sim-stats span{color:var(--mute);font-size:12px}
+.sim-log{font-family:'JetBrains Mono',monospace;font-size:12px;background:#070b10;padding:12px 16px;height:158px;overflow:hidden;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.sim-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:logIn .35s ease}
+@keyframes logIn{from{opacity:0;transform:translateY(6px)}}
+.l-ok{color:#3fb950}.l-warn{color:#e8c24a}.l-err{color:#ff7b72}.l-info{color:#36bcf7}
+@media(max-width:700px){.term-body{font-size:11.5px;padding:12px}.term-in{font-size:12px;padding:2px 12px 14px}.sim-stats{grid-template-columns:repeat(2,1fr)}.sim-stats div:nth-child(2){border-right:0}.sim-stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}#simCanvas{height:320px}.sim-bar label{margin-left:0}}
+
+/* terminal */
+.term{background:#070b10;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(54,188,247,.28)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0d141c;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term-bar span{margin-left:8px}
+.term-body{height:360px;overflow-y:auto;padding:14px 16px 4px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word;cursor:text}
+.term-body a{color:var(--accent)}
+.term-in{display:flex;gap:8px;padding:2px 16px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:text}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--accent)}
+.ps1{color:#3fb950;white-space:nowrap}
+.t-acc{color:var(--accent)}.t-gold{color:var(--gold)}.t-mute{color:var(--mute)}.t-ok{color:#3fb950}.t-err{color:#ff7b72}.t-brz{color:var(--bronze)}.t-slv{color:var(--silver)}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cmdchip{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 12px;cursor:pointer;transition:all .2s}
+.cmdchip:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px)}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:100;background:rgba(5,8,12,.62);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.cmdk.open{display:flex}
+.cmdk-box{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 40px 100px -20px #000;animation:palIn .18s ease}
+@keyframes palIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.cmdk input{width:100%;padding:16px 18px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;font-size:16px;outline:0}
+.cmdk ul{list-style:none;max-height:340px;overflow:auto;padding:6px}
+.cmdk li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.cmdk li.on{background:var(--panel2);box-shadow:inset 2px 0 0 var(--accent)}
+.cmdk li span{color:var(--mute);font-size:12px;font-family:'JetBrains Mono',monospace}
+.cmdk .foot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--panel);border:1px solid var(--accent);color:var(--text);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:all .3s;z-index:120;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (prefers-reduced-motion:reduce){.stagger > *{opacity:1;transform:none}.glow{display:none}}
 </style>
 </head>
 <body>
+<div id="prog"></div>
+<div class="glow" id="glow"></div>
+<div class="toast" id="toast"></div>
+<div class="cmdk" id="cmdk" role="dialog" aria-label="Command menu">
+  <div class="cmdk-box">
+    <input id="cmdkIn" placeholder="Type a command or jump to a section…" autocomplete="off" spellcheck="false">
+    <ul id="cmdkList"></ul>
+    <div class="foot mono"><span>↑↓ navigate</span><span>↵ run</span><span>esc close</span></div>
+  </div>
+</div>
 
 <nav id="nav">
   <div class="wrap">
     <a class="logo mono" href="#hero">prabhat<span>.</span>dev</a>
     <ul>
       <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#simulate">Simulator</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#terminal">Terminal</a></li>
       <li><a href="#repos">Repos</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#journey">Experience</a></li>
       <li><a href="#creds">Credentials</a></li>
     </ul>
+    <button class="kbtn" id="kbtn" aria-label="Open command menu">⌘K</button>
   </div>
 </nav>
 
@@ -183,6 +268,7 @@ footer .hero-ctas{justify-content:center}
       <a class="btn" href="https://github.com/Erprabhat8423" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn" href="https://pypi.org/project/hindi-readability/" target="_blank" rel="noopener">PyPI ↗</a>
     </div>
+    <p class="hint mono">Tip: press <kbd id="kHint">⌘K</kbd> to jump anywhere, run the pipeline simulator, or open the terminal.</p>
     <div class="stats">
       <div class="stat"><b class="count" data-to="5" data-suf="+">0</b><span>years building software & data</span></div>
       <div class="stat"><b class="count" data-to="8" data-suf="">0</b><span>sources unified at LEGO Group</span></div>
@@ -205,6 +291,31 @@ footer .hero-ctas{justify-content:center}
   </div>
 </section>
 
+<section id="simulate">
+  <div class="wrap">
+    <div class="kicker mono">Live simulation</div>
+    <h2>Run a lakehouse pipeline</h2>
+    <p class="sub">Watch batches move from five sources through Bronze, Silver and Gold into Power BI. Data-quality checks send bad rows to quarantine before they reach the business. Inject bad data and see what gets caught.</p>
+    <div class="sim reveal">
+      <div class="sim-bar">
+        <button class="btn primary sm" id="simRun">▶ Run pipeline</button>
+        <button class="btn sm" id="simBad">⚠ Inject bad data</button>
+        <button class="btn sm" id="simReset">↺ Reset</button>
+        <span class="status mono" id="simStatus">● idle</span>
+        <label class="mono">throughput <input type="range" id="simSpeed" min="1" max="5" value="2" aria-label="Throughput"></label>
+      </div>
+      <canvas id="simCanvas" aria-label="Animated pipeline simulation"></canvas>
+      <div class="sim-stats">
+        <div><b id="stIn">0</b><span>rows ingested</span></div>
+        <div><b id="stDq" style="color:#ff7b72">0</b><span>rows quarantined</span></div>
+        <div><b id="stSv">0</b><span>rows merged into Silver</span></div>
+        <div><b id="stGd" style="color:var(--gold)">0</b><span>Gold refreshes</span></div>
+      </div>
+      <div class="sim-log" id="simLog"></div>
+    </div>
+  </div>
+</section>
+
 <section id="skills">
   <div class="wrap">
     <div class="kicker mono">Toolbox</div>
@@ -212,6 +323,20 @@ footer .hero-ctas{justify-content:center}
     <p class="sub">Filter by area.</p>
     <div class="tabs" id="tabs"></div>
     <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="wrap">
+    <div class="kicker mono">Terminal</div>
+    <h2>Talk to my shell</h2>
+    <p class="sub">A working terminal. Type a command or tap one below. Try <span class="mono t-acc">neofetch</span>, <span class="mono t-acc">sql</span> or <span class="mono t-acc">sudo hire prabhat</span>.</p>
+    <div class="term reveal">
+      <div class="term-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="mono">prabhat@lakehouse: ~</span></div>
+      <div class="term-body" id="termOut" aria-live="polite"></div>
+      <div class="term-in" id="termLine"><span class="ps1">prabhat@lakehouse:~$</span><input id="termIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal input"></div>
+    </div>
+    <div class="chips-row" id="termChips"></div>
   </div>
 </section>
 
@@ -580,6 +705,385 @@ addEventListener('scroll', () => {
   secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
   document.querySelectorAll('nav ul a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
 });
+
+/* ================= ADD-ONS ================= */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const toastEl = $('#toast');
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), 1800); }
+const go = sel => { const el = $(sel); if (el) el.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); };
+const EMAIL = 'raja1999chaudhary@gmail.com';
+
+/* scroll progress */
+const prog = $('#prog');
+const onScrollProg = () => { const h = document.documentElement; prog.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
+addEventListener('scroll', onScrollProg, {passive: true}); onScrollProg();
+
+/* cursor glow */
+(() => {
+  const g = $('#glow');
+  if (RM || !matchMedia('(pointer:fine)').matches) return;
+  let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, {passive: true});
+  (function loop() { gx += (tx - gx) * .12; gy += (ty - gy) * .12; g.style.transform = `translate(${gx}px,${gy}px)`; requestAnimationFrame(loop); })();
+})();
+
+/* 3D tilt + spotlight on cards */
+(() => {
+  if (RM) return;
+  const SEL = '.cred,.repo,.skill,.card';
+  let cur = null;
+  const reset = el => { if (el) el.style.transform = ''; };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.target.closest(SEL);
+    if (cur && cur !== el) reset(cur);
+    cur = el; if (!el) return;
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(800px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-4px)`;
+    el.style.setProperty('--mx', ((px + .5) * 100).toFixed(1) + '%');
+    el.style.setProperty('--my', ((py + .5) * 100).toFixed(1) + '%');
+  }, {passive: true});
+  document.addEventListener('pointerleave', () => { reset(cur); cur = null; });
+})();
+
+/* magnetic buttons */
+if (!RM) document.querySelectorAll('.btn').forEach(b => {
+  b.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .18).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+
+/* staggered grid entrances */
+['#credGrid', '#skillGrid'].forEach(sel => {
+  const g = $(sel); if (!g || RM) return;
+  g.classList.add('stagger');
+  [...g.children].forEach((c, i) => c.style.setProperty('--i', i));
+  g.addEventListener('animationend', e => { if (e.target.parentElement === g) e.target.classList.add('done'); });
+});
+io.observe($('#credGrid'));
+
+/* scramble headings on first view */
+(() => {
+  if (RM) return;
+  const CH = '01<>/{}[]#$%&*+=?';
+  const scramble = el => {
+    const fin = el.textContent; let f = 0; const N = 20;
+    const iv = setInterval(() => {
+      f++;
+      el.textContent = [...fin].map((c, i) => (c === ' ' || i < f / N * fin.length) ? c : CH[Math.random() * CH.length | 0]).join('');
+      if (f >= N) { clearInterval(iv); el.textContent = fin; }
+    }, 32);
+  };
+  const ho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ho.unobserve(e.target); scramble(e.target); } }), {threshold: .6});
+  document.querySelectorAll('section h2, footer h2').forEach(h => ho.observe(h));
+})();
+
+/* ===== pipeline simulator ===== */
+const SIM = (() => {
+  const cv = $('#simCanvas'), cx = cv.getContext('2d');
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  const SRC = ['SAP HANA', 'Magento', 'GA4', 'Google Ads', 'Meta Ads'], SRC_S = ['SAP', 'Magento', 'GA4', 'G-Ads', 'Meta'];
+  const ST = [{k: 'Bronze', c: '#c98a4b'}, {k: 'Silver', c: '#aab6c4'}, {k: 'Gold', c: '#e8c24a'}, {k: 'Power BI', c: '#3fb950'}];
+  const ROWS = 512;
+  let W = 0, H = 0, L = null, visible = false, looping = false, dash = 0;
+  const S = {run: false, speed: 2, bad: .04, badUntil: 0, P: [], st: {in: 0, dq: 0, sv: 0, gd: 0}, acc: 0, buf: 0, bars: [.45, .62, .5, .78, .66], bt: [.45, .62, .5, .78, .66], pulse: [0, 0, 0, 0, 0], last: 0, logT: 0, prev: {in: 0, dq: 0, sv: 0, gd: 0}, started: false};
+
+  function size() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const narrow = W < 640;
+    const bw = narrow ? Math.min(58, W * .155) : Math.min(112, W * .13), bh = Math.min(128, H * .38), cy = H * .42;
+    const xs = narrow ? [.1, .325, .525, .725, .895] : [.09, .33, .53, .73, .91];
+    L = {narrow, bw, bh, cy,
+      src: SRC.map((n, i) => ({n: narrow ? SRC_S[i] : n, x: W * xs[0], y: H * (.12 + i * .15)})),
+      st: ST.map((s, i) => ({...s, k: narrow && i === 3 ? 'BI' : s.k, x: W * xs[i + 1]})),
+      q: {x: W * xs[2], y: cy + bh / 2 + (H - (cy + bh / 2)) * .55}};
+    draw();
+  }
+  const rr = (x, y, w, h, r) => { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); };
+  const tgt = (p, i) => { const b = L.st[i]; p.tx = b.x + (Math.random() - .5) * L.bw * .45; p.ty = L.cy + (Math.random() - .5) * L.bh * .5; };
+  function spawn() {
+    const i = Math.random() * 5 | 0, s = L.src[i];
+    const p = {x: s.x + 34, y: s.y, st: 0, bad: Math.random() < S.bad, src: SRC[i], r: 3, c: '#36bcf7', a: 1, tr: []};
+    tgt(p, 0); S.P.push(p);
+  }
+  function arrive(p) {
+    if (p.st === 0) { S.st.in++; S.pulse[0] = 1; p.st = 1; p.c = '#c98a4b'; tgt(p, 1); }
+    else if (p.st === 1) {
+      if (p.bad) { S.st.dq++; S.pulse[4] = 1; p.st = -1; p.c = '#ff7b72'; p.tx = L.q.x + (Math.random() - .5) * 50; p.ty = L.q.y; }
+      else { S.st.sv++; S.pulse[1] = 1; p.st = 2; p.c = '#d4dde7'; tgt(p, 2); }
+    }
+    else if (p.st === 2) {
+      p.dead = true; S.pulse[2] = 1;
+      if (++S.buf >= 3) { S.buf = 0; S.st.gd++; const g = {x: L.st[2].x, y: L.cy, st: 3, r: 5.5, c: '#e8c24a', a: 1, tr: []}; tgt(g, 3); S.P.push(g); }
+    }
+    else if (p.st === 3) { p.dead = true; S.pulse[3] = 1; const k = Math.random() * 5 | 0; S.bt[k] = Math.max(.18, Math.min(1, S.bt[k] + (Math.random() - .35) * .35)); }
+    else if (p.st === -1) { p.dead = true; }
+  }
+  function update(dt) {
+    const v = 120 + S.speed * 45;
+    for (const p of S.P) {
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy);
+      p.tr.push(p.x, p.y); if (p.tr.length > 12) p.tr.splice(0, 2);
+      if (d < v * dt) { p.x = p.tx; p.y = p.ty; arrive(p); }
+      else { p.x += dx / d * v * dt; p.y += dy / d * v * dt; }
+    }
+    S.P = S.P.filter(p => !p.dead);
+    for (let i = 0; i < 5; i++) S.pulse[i] = Math.max(0, S.pulse[i] - dt * 2.5);
+    for (let i = 0; i < 5; i++) S.bars[i] += (S.bt[i] - S.bars[i]) * Math.min(1, dt * 6);
+    dash -= dt * 30 * (S.run ? 1 : .2);
+    if (S.badUntil && performance.now() > S.badUntil) { S.badUntil = 0; S.bad = .04; $('#simBad').disabled = false; log('l-ok', '[dq] upstream fixed, error rate back to normal'); setStatus(); }
+  }
+  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'K' : n.toLocaleString();
+  function draw() {
+    if (!L) return;
+    cx.clearRect(0, 0, W, H);
+    const fs = L.narrow ? 10 : 12;
+    cx.font = `500 ${fs}px "JetBrains Mono",monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    // links
+    cx.lineWidth = 1.2; cx.setLineDash([4, 6]); cx.lineDashOffset = dash;
+    const b0 = L.st[0];
+    L.src.forEach(s => { cx.strokeStyle = 'rgba(54,188,247,.28)'; cx.beginPath(); cx.moveTo(s.x + 34, s.y); cx.bezierCurveTo((s.x + b0.x) / 2, s.y, (s.x + b0.x) / 2, L.cy, b0.x - L.bw / 2, L.cy); cx.stroke(); });
+    for (let i = 0; i < 3; i++) { const a = L.st[i], b = L.st[i + 1]; cx.strokeStyle = a.c + '66'; cx.beginPath(); cx.moveTo(a.x + L.bw / 2, L.cy); cx.lineTo(b.x - L.bw / 2, L.cy); cx.stroke(); }
+    cx.strokeStyle = 'rgba(255,123,114,.35)'; cx.beginPath(); cx.moveTo(L.st[1].x, L.cy + L.bh / 2); cx.lineTo(L.q.x, L.q.y - 16); cx.stroke();
+    cx.setLineDash([]);
+    // sources
+    L.src.forEach(s => { const w = L.narrow ? 58 : 84; rr(s.x - w / 2 + 6, s.y - 12, w, 24, 12); cx.fillStyle = '#16212d'; cx.fill(); cx.strokeStyle = 'rgba(54,188,247,.45)'; cx.stroke(); cx.fillStyle = '#e6edf3'; cx.fillText(s.n, s.x + 6, s.y + 1); });
+    // stage boxes
+    const vals = [S.st.in * ROWS, S.st.sv * ROWS, S.st.gd];
+    L.st.forEach((b, i) => {
+      const x = b.x - L.bw / 2, y = L.cy - L.bh / 2, pu = S.pulse[i];
+      cx.save(); cx.shadowColor = b.c; cx.shadowBlur = 6 + pu * 26;
+      rr(x, y, L.bw, L.bh, 14); cx.fillStyle = '#111923'; cx.fill(); cx.restore();
+      rr(x, y, L.bw, L.bh, 14); cx.lineWidth = 1.5 + pu * 1.5; cx.strokeStyle = b.c; cx.globalAlpha = .55 + pu * .45; cx.stroke(); cx.globalAlpha = 1; cx.lineWidth = 1.2;
+      cx.fillStyle = b.c; cx.font = `700 ${fs + 1}px "Space Grotesk",sans-serif`; cx.fillText(b.k, b.x, y + 18);
+      cx.font = `500 ${fs}px "JetBrains Mono",monospace`;
+      if (i < 3) { cx.fillStyle = '#8b9bb0'; cx.fillText(L.narrow ? fmt(vals[i]) : i === 2 ? fmt(vals[i]) + ' refresh' : fmt(vals[i]) + ' rows', b.x, y + L.bh - 16); }
+      else { const n = 5; const pad = L.narrow ? 8 : 15, bw2 = (L.bw - pad * 2) / n; for (let k = 0; k < n; k++) { const h = (L.bh - 56) * S.bars[k]; cx.fillStyle = k % 2 ? '#3fb950' : '#36bcf7'; cx.globalAlpha = .85; rr(x + pad + k * bw2 + 1, y + L.bh - 14 - h, Math.max(2, bw2 - 2), h, 2); cx.fill(); cx.globalAlpha = 1; } }
+    });
+    // quarantine
+    const q = L.q, qw = L.narrow ? 92 : 120, pq = S.pulse[4];
+    rr(q.x - qw / 2, q.y - 15, qw, 30, 9); cx.fillStyle = `rgba(255,123,114,${.06 + pq * .2})`; cx.fill(); cx.setLineDash([3, 4]); cx.strokeStyle = '#ff7b72'; cx.stroke(); cx.setLineDash([]);
+    cx.fillStyle = '#ff7b72'; cx.fillText(`quarantine · ${fmt(S.st.dq * ROWS)}`, q.x, q.y + 1);
+    // packets with trails
+    for (const p of S.P) {
+      if (p.tr.length > 2) { cx.beginPath(); cx.moveTo(p.tr[0], p.tr[1]); for (let k = 2; k < p.tr.length; k += 2) cx.lineTo(p.tr[k], p.tr[k + 1]); cx.lineTo(p.x, p.y); cx.strokeStyle = p.c; cx.globalAlpha = .25; cx.lineWidth = p.r * 1.2; cx.stroke(); cx.globalAlpha = 1; cx.lineWidth = 1.2; }
+      cx.save(); cx.shadowColor = p.c; cx.shadowBlur = 10; cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); cx.restore();
+    }
+    if (!S.run && !S.P.length && !S.started) { cx.fillStyle = 'rgba(230,237,243,.55)'; cx.font = `500 ${fs + 1}px "JetBrains Mono",monospace`; cx.fillText('press ▶ Run pipeline', W / 2, H - 14); }
+  }
+  const logEl = $('#simLog');
+  function log(cls, msg) {
+    const t = new Date().toTimeString().slice(0, 8), d = document.createElement('div');
+    d.className = cls; d.textContent = `${t}  ${msg}`; logEl.appendChild(d);
+    while (logEl.children.length > 8) logEl.firstChild.remove();
+  }
+  const pick = a => a[Math.random() * a.length | 0];
+  function tickLog() {
+    const c = S.st, p = S.prev, dIn = c.in - p.in, dDq = c.dq - p.dq, dSv = c.sv - p.sv, dGd = c.gd - p.gd;
+    if (dIn) log('l-info', `[bronze] ${pick(SRC)}: appended ${fmt(dIn * ROWS)} rows, watermark advanced`);
+    if (dDq) log('l-warn', `[dq] ${fmt(dDq * ROWS)} rows quarantined: ${pick(['null customer_id', 'duplicate order_id', 'negative revenue', 'schema drift on price', 'stale event timestamp'])}`);
+    if (dSv) log('l-ok', `[silver] MERGE INTO silver.${pick(['orders', 'customers', 'ad_spend', 'sessions', 'products'])}: ${fmt(dSv * ROWS)} upserted`);
+    if (dGd) log('l-ok', `[gold] fact_sales refreshed${Math.random() < .5 ? `, SCD2 closed ${1 + (Math.random() * 6 | 0)} versions` : ', Direct Lake model updated'}`);
+    S.prev = {...c};
+  }
+  function setStatus() {
+    const st = $('#simStatus');
+    st.className = 'status mono' + (S.badUntil ? ' bad' : S.run ? ' run' : '');
+    st.textContent = S.badUntil ? '● incident: bad data upstream' : S.run ? '● running' : S.started ? '● paused' : '● idle';
+    $('#simRun').textContent = S.run ? '❚❚ Pause' : '▶ Run pipeline';
+  }
+  function frame(t) {
+    const dt = Math.min(.05, S.last ? (t - S.last) / 1000 : 0); S.last = t;
+    if (S.run) {
+      S.acc += dt * (2.5 + S.speed * 3); while (S.acc > 1) { S.acc--; spawn(); }
+      S.logT += dt; if (S.logT > 1.2) { S.logT = 0; tickLog(); }
+    }
+    update(dt); draw();
+    $('#stIn').textContent = fmt(S.st.in * ROWS); $('#stDq').textContent = fmt(S.st.dq * ROWS); $('#stSv').textContent = fmt(S.st.sv * ROWS); $('#stGd').textContent = S.st.gd.toLocaleString();
+    if (visible) requestAnimationFrame(frame); else { looping = false; S.last = 0; }
+  }
+  const loop = () => { if (!looping && visible) { looping = true; requestAnimationFrame(frame); } };
+  function start() { if (!S.started) log('l-info', '[job] spark session started, 5 sources registered'); S.run = true; S.started = true; setStatus(); }
+  function toggle() { if (S.run) { S.run = false; log('l-mute', '[job] paused'); setStatus(); } else start(); }
+  function inject() {
+    if (S.badUntil) return; if (!S.run) start();
+    S.bad = .4; S.badUntil = performance.now() + 7000; $('#simBad').disabled = true;
+    log('l-err', '[alert] upstream schema drift detected, bad rows incoming'); setStatus();
+  }
+  function reset() { S.P = []; S.st = {in: 0, dq: 0, sv: 0, gd: 0}; S.prev = {...S.st}; S.buf = 0; S.run = false; S.started = false; S.badUntil = 0; S.bad = .04; $('#simBad').disabled = false; logEl.innerHTML = ''; setStatus(); draw(); }
+  $('#simRun').onclick = toggle; $('#simBad').onclick = inject; $('#simReset').onclick = reset;
+  $('#simSpeed').oninput = e => S.speed = +e.target.value;
+  addEventListener('resize', () => size());
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting;
+    if (visible) { if (!S.started && !RM) start(); loop(); }
+  }), {threshold: .25}).observe(cv);
+  size(); setStatus();
+  return {start, inject, reset};
+})();
+
+/* ===== terminal ===== */
+const TERM = (() => {
+  const out = $('#termOut'), inp = $('#termIn'), hist = []; let hi = 0, busy = false, booted = false;
+  const P = '<span class="ps1">prabhat@lakehouse:~$</span> ';
+  const print = html => { const d = document.createElement('div'); d.innerHTML = html; out.appendChild(d); out.scrollTop = out.scrollHeight; };
+  const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
+  const CMDS = {
+    help: ['list commands', () => Object.entries(CMDS).map(([k, v]) => `  <span class="t-acc">${pad(k, 13)}</span><span class="t-mute">${v[0]}</span>`).join('\n') + '\n\n<span class="t-mute">Tab autocompletes · ↑↓ history · ⌘K opens the command menu</span>'],
+    whoami: ['who I am', () => `<span class="t-gold">Prabhat Chaudhary</span>, Data Engineer (SDE-II) @ ScaleupAlly, Noida
+I build lakehouses on Microsoft Fabric with PySpark, Delta Lake, SCD Type 2 and Direct Lake.
+Before that, three years of Python/Django at Sort String Solutions, ending as Team Lead.`],
+    neofetch: ['system info', () => out.clientWidth < 560 ? `<span class="t-gold">prabhat</span>@<span class="t-gold">lakehouse</span>
+<span class="t-brz">████</span><span class="t-slv">████</span><span class="t-gold">████</span>
+<span class="t-acc">OS</span>      Microsoft Fabric
+<span class="t-acc">Engine</span>  PySpark · Spark SQL
+<span class="t-acc">Storage</span> Delta Lake · OneLake
+<span class="t-acc">Serve</span>   Direct Lake → Power BI
+<span class="t-acc">Uptime</span>  5+ years
+<span class="t-acc">Certs</span>   DP-700 · DP-800
+<span class="t-acc">Awards</span>  Impact · Spot · MVP · EotM` : `<span class="t-brz">   ▄▄▄▄▄▄▄▄▄▄   </span>  <span class="t-gold">prabhat</span>@<span class="t-gold">lakehouse</span>
+<span class="t-brz">   █ BRONZE █   </span>  ──────────────────────────
+<span class="t-slv">   █ SILVER █   </span>  <span class="t-acc">OS</span>       Microsoft Fabric
+<span class="t-gold">   █  GOLD  █   </span>  <span class="t-acc">Engine</span>   PySpark · Spark SQL
+<span class="t-gold">   ▀▀▀▀▀▀▀▀▀▀   </span>  <span class="t-acc">Storage</span>  Delta Lake · OneLake
+                    <span class="t-acc">Serve</span>    Direct Lake → Power BI
+                    <span class="t-acc">Uptime</span>   5+ years
+                    <span class="t-acc">Certs</span>    DP-700 · DP-800
+                    <span class="t-acc">Awards</span>   Impact · Spot · MVP · EotM
+                    <span class="t-acc">Research</span> hindi-readability (PyPI)`],
+    skills: ['tech stack', () => `<span class="t-gold">data</span>      Microsoft Fabric, PySpark, Spark SQL, Delta Lake, ADF, Databricks, Power BI
+<span class="t-gold">modeling</span>  medallion, star schema, SCD Type 2, watermark incremental loads, data quality
+<span class="t-gold">backend</span>   Python, Django, FastAPI, Flask, Celery, GraphQL, PostgreSQL, Docker
+<span class="t-gold">ai/nlp</span>    RAG, LLM-driven analytics, Hindi readability modeling`],
+    experience: ['work history', () => `<span class="t-acc">Nov 2024 – now</span>   Data Engineer (SDE-II) · ScaleupAlly
+                 ├─ LEGO Group: 8-source Fabric lakehouse, 25+ PySpark notebooks
+                 ├─ Steve Madden AU: retail lakehouse, SCD2, Dev→Prod CI/CD
+                 └─ SaarATS: multi-tenant data model, LLM analytics
+<span class="t-acc">Jul – Oct 2024</span>   Team Lead · Sort String Solutions (30K+ customers)
+<span class="t-acc">Feb – Jun 2024</span>   Assistant Team Lead · Sort String Solutions
+<span class="t-acc">Aug 2021 – 2024</span>  Python & Django Developer · cut ops cost 47%`],
+    certs: ['certifications', () => `<span class="t-ok">✓</span> Microsoft Certified: SQL AI Developer Associate <span class="t-gold">(DP-800)</span>   Sep 2026
+<span class="t-ok">✓</span> Microsoft Certified: Fabric Data Engineer Associate <span class="t-gold">(DP-700)</span>  Feb 2026
+<span class="t-mute">+ courses: Azure Data Factory (Udemy) · Databricks (Codebasics) · RAG & GenAI (Simplilearn)
+           Python & SQL with AI (be10X) · Master in Data Science (TCA) · Cloud Foundations</span>`],
+    awards: ['awards', () => `🏆 Impact Award          ScaleupAlly         Aug 2026
+⭐ Spot Award            ScaleupAlly         Mar 2025
+🥇 MVP Award             Sort String         Mar 2024
+🌟 Employee of the Month Sort String         Apr 2023
+🎖️ Diploma Honours       MMIT                Aug 2020`],
+    projects: ['live repos from GitHub', () => REPOS.length ? REPOS.slice(0, 10).map(r => `<a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(pad(r.name, 22))}</a> <span class="t-mute">${esc(r.language || '')}</span>`).join('\n') : '<span class="t-mute">still fetching from the GitHub API… try again in a second</span>'],
+    research: ['NLP research', () => `<span class="t-gold">HRS: A Devanagari-Aware Readability Metric for Hindi Text</span>
+IJCRM Vol. 5(3), pp. 556–560 · Pearson r = 0.81 on a 49-sentence corpus
+$ pip install hindi-readability
+<a href="https://doi.org/10.5281/zenodo.19152394" target="_blank" rel="noopener">zenodo preprint ↗</a>`],
+    sql: ['query the Gold layer', () => `<span class="t-mute">gold></span> SELECT channel, orders, revenue FROM gold.fact_sales_by_channel;
++--------------+--------+------------+
+| channel      | orders | revenue    |
++--------------+--------+------------+
+| e-commerce   | 18,402 | $1,284,550 |
+| marketplace  |  9,117 |   $642,310 |
+| wholesale    |  3,560 |   $498,920 |
+| retail POS   | 12,846 |   $911,775 |
++--------------+--------+------------+
+<span class="t-ok">4 rows</span> <span class="t-mute">in 0.21s · Direct Lake · sample data for demo</span>`],
+    pipeline: ['run the pipeline simulator', () => { go('#simulate'); setTimeout(() => SIM.start(), 500); return '<span class="t-ok">spark-submit pipeline.py</span> → scrolling to the simulator…'; }],
+    contact: ['get in touch', () => `<a href="mailto:${EMAIL}">${EMAIL}</a>
+<a href="https://www.linkedin.com/in/prabhatchaudhary02" target="_blank" rel="noopener">linkedin.com/in/prabhatchaudhary02</a>
+<a href="https://github.com/Erprabhat8423" target="_blank" rel="noopener">github.com/Erprabhat8423</a>`],
+    ls: ['list files', () => '<span class="t-acc">experience/</span>  <span class="t-acc">projects/</span>  <span class="t-acc">research/</span>  about.txt  certs.txt  awards.txt  resume.pdf'],
+    cat: ['read a file', a => { const f = (a[0] || '').toLowerCase(); const m = {'about.txt': 'whoami', 'certs.txt': 'certs', 'awards.txt': 'awards'}; if (m[f]) return CMDS[m[f]][1](); if (f === 'resume.pdf') return '<span class="t-mute">binary file… opening LinkedIn instead</span>\n<a href="https://www.linkedin.com/in/prabhatchaudhary02" target="_blank" rel="noopener">linkedin.com/in/prabhatchaudhary02 ↗</a>'; return f ? `<span class="t-err">cat: ${esc(f)}: no such file</span>` : 'usage: cat &lt;file&gt;'; }],
+    sudo: ['try it', a => a.join(' ').toLowerCase() === 'hire prabhat' ? `[sudo] password for recruiter: ********
+<span class="t-ok">✓ access granted</span>
+Opening a line to Prabhat… <a href="mailto:${EMAIL}?subject=Data%20Engineer%20opportunity">${EMAIL}</a>` : '<span class="t-err">recruiter is not in the sudoers file.</span> Try <span class="t-acc">sudo hire prabhat</span>'],
+    date: ['current time', () => new Date().toString()],
+    echo: ['print text', a => esc(a.join(' '))],
+    clear: ['clear screen', () => { out.innerHTML = ''; return null; }]
+  };
+  function exec(raw) {
+    const line = raw.trim();
+    print(P + esc(line));
+    if (!line) return;
+    hist.push(line); hi = hist.length;
+    let [cmd, ...args] = line.split(/\s+/); cmd = cmd.toLowerCase();
+    if (cmd === 'run' || cmd === 'spark-submit') cmd = 'pipeline';
+    const c = CMDS[cmd];
+    const res = c ? c[1](args) : `<span class="t-err">command not found: ${esc(cmd)}</span>. Type <span class="t-acc">help</span>.`;
+    if (res) print(res);
+  }
+  function typeRun(cmd) {
+    if (busy) return; busy = true; inp.value = ''; let i = 0;
+    const iv = setInterval(() => { inp.value = cmd.slice(0, ++i); if (i >= cmd.length) { clearInterval(iv); setTimeout(() => { exec(cmd); inp.value = ''; busy = false; }, 140); } }, RM ? 0 : 38);
+  }
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { exec(inp.value); inp.value = ''; }
+    else if (e.key === 'ArrowUp') { if (hi > 0) inp.value = hist[--hi]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { hi = Math.min(hist.length, hi + 1); inp.value = hist[hi] || ''; e.preventDefault(); }
+    else if (e.key === 'Tab') { e.preventDefault(); const m = Object.keys(CMDS).filter(k => k.startsWith(inp.value.trim().toLowerCase())); if (m.length === 1) inp.value = m[0] + ' '; else if (m.length > 1) print(P + esc(inp.value) + '\n' + m.join('  ')); }
+    else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); out.innerHTML = ''; }
+  });
+  [out, $('#termLine')].forEach(el => el.addEventListener('click', () => { if (!getSelection().toString()) inp.focus({preventScroll: true}); }));
+  ['whoami', 'neofetch', 'experience', 'certs', 'awards', 'projects', 'sql', 'run pipeline', 'sudo hire prabhat', 'clear'].forEach(c => {
+    const b = document.createElement('button'); b.className = 'cmdchip'; b.textContent = c; b.onclick = () => typeRun(c); $('#termChips').appendChild(b);
+  });
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (e.isIntersecting && !booted) { booted = true; o.disconnect(); print('<span class="t-mute">prabhat-shell v1.0 · type</span> <span class="t-acc">help</span> <span class="t-mute">to see what I can do</span>\n'); setTimeout(() => typeRun('neofetch'), 500); }
+  }), {threshold: .4}).observe(out);
+  return {typeRun};
+})();
+
+/* ===== command palette ===== */
+(() => {
+  const box = $('#cmdk'), inp = $('#cmdkIn'), list = $('#cmdkList');
+  const ITEMS = [
+    ['Run the pipeline simulator', 'action', () => { go('#simulate'); setTimeout(SIM.start, 500); }],
+    ['Inject bad data into the pipeline', 'action', () => { go('#simulate'); setTimeout(SIM.inject, 500); }],
+    ['Open the terminal', 'action', () => { go('#terminal'); setTimeout(() => $('#termIn').focus({preventScroll: true}), 600); }],
+    ['Run neofetch in the terminal', 'action', () => { go('#terminal'); setTimeout(() => TERM.typeRun('neofetch'), 500); }],
+    ['Go to Pipeline', 'section', () => go('#pipeline')],
+    ['Go to Skills', 'section', () => go('#skills')],
+    ['Go to Repositories', 'section', () => go('#repos')],
+    ['Go to Research', 'section', () => go('#research')],
+    ['Go to Experience', 'section', () => go('#journey')],
+    ['Go to Certifications & awards', 'section', () => go('#creds')],
+    ['Copy email address', 'contact', () => { navigator.clipboard?.writeText(EMAIL).then(() => toast('Email copied ✓'), () => toast(EMAIL)); }],
+    ['Send an email', 'contact', () => { location.href = 'mailto:' + EMAIL; }],
+    ['Open LinkedIn', 'link', () => open('https://www.linkedin.com/in/prabhatchaudhary02', '_blank', 'noopener')],
+    ['Open GitHub profile', 'link', () => open('https://github.com/Erprabhat8423', '_blank', 'noopener')],
+    ['Open hindi-readability on PyPI', 'link', () => open('https://pypi.org/project/hindi-readability/', '_blank', 'noopener')],
+    ['Back to top', 'section', () => scrollTo({top: 0, behavior: RM ? 'auto' : 'smooth'})]
+  ];
+  let shown = ITEMS, sel = 0;
+  const fuzzy = (q, s) => { s = s.toLowerCase(); let i = 0; for (const ch of q.toLowerCase()) { i = s.indexOf(ch, i); if (i < 0) return false; i++; } return true; };
+  function render() {
+    shown = ITEMS.filter(it => fuzzy(inp.value.trim(), it[0]));
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = shown.length ? shown.map((it, i) => `<li class="${i === sel ? 'on' : ''}" data-i="${i}">${esc(it[0])}<span>${it[1]}</span></li>`).join('') : '<li>No matches</li>';
+    list.querySelector('.on')?.scrollIntoView({block: 'nearest'});
+  }
+  const openP = () => { box.classList.add('open'); inp.value = ''; sel = 0; render(); setTimeout(() => inp.focus(), 10); };
+  const closeP = () => box.classList.remove('open');
+  const run = i => { const it = shown[i]; if (!it) return; closeP(); it[2](); };
+  inp.addEventListener('input', () => { sel = 0; render(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { sel = Math.min(shown.length - 1, sel + 1); render(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); render(); e.preventDefault(); }
+    else if (e.key === 'Enter') run(sel);
+    else if (e.key === 'Escape') closeP();
+  });
+  list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) run(+li.dataset.i); });
+  list.addEventListener('mousemove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; render(); } });
+  box.addEventListener('click', e => { if (e.target === box) closeP(); });
+  addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement !== inp;
+    if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !box.classList.contains('open'))) { e.preventDefault(); box.classList.contains('open') ? closeP() : openP(); }
+    else if (e.key === 'Escape' && box.classList.contains('open')) closeP();
+  });
+  const kb = $('#kbtn'), small = matchMedia('(max-width:1000px)').matches;
+  kb.textContent = small ? '☰ Menu' : (isMac ? '⌘K' : 'Ctrl K');
+  $('#kHint').textContent = isMac ? '⌘K' : 'Ctrl K';
+  kb.onclick = openP;
+})();
 </script>
 </body>
 </html>
