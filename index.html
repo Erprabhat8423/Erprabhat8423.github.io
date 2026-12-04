@@ -657,7 +657,7 @@ const SKILLS = [
   ['fastapi', 'FastAPI', 'backend', 78, 'Lightweight async APIs and services.', ['API services alongside data platforms']],
   ['flask', 'Flask', 'backend', 78, 'Small services, especially AI ones.', ['SaarATS LLM-driven analytics service']],
   ['celery', 'Celery', 'backend', 80, 'Background jobs and scheduled tasks for Django.', ['django_with_celery on GitHub']],
-  ['graphql', 'GraphQL', 'backend', 72, 'Typed APIs for front ends.', ['graphql_demo on GitHub']],
+  ['graphql', 'GraphQL', 'backend', 72, 'Typed APIs for front ends.', ['GraphQL APIs for Django back ends']],
   ['postgres', 'PostgreSQL', 'backend', 85, 'Relational modeling for SaaS products and sources.', ['SaarATS multi-tenant data model', 'Odoo PostgreSQL ingestion']],
   ['docker', 'Docker · CI/CD', 'backend', 75, 'Containers and repeatable deploys.', ['CI/CD with Git, GitHub and GitLab', 'Nginx and Docker deployments']],
   ['react', 'React', 'frontend', 75, 'Front ends for the products I build.', ['SaarATS React/Django platform', 'Client sites and internal tools']],
@@ -810,6 +810,8 @@ async function loadRepos() {
       REPOS = (await r.json()).filter(x => !x.fork && x.name !== USER && !x.name.endsWith('.github.io'));
       try { sessionStorage.setItem('repos', JSON.stringify(REPOS)); } catch (e) {}
     }
+    const HIDE = new Set(['beyond_academy', 'django_curd', 'graphql_demo']);
+    REPOS = REPOS.filter(x => !HIDE.has(x.name));
     $('#s-repos').textContent = REPOS.length;
     renderRepos(); renderDonut();
   } catch (e) {
