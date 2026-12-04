@@ -155,6 +155,49 @@ footer .hero-ctas{justify-content:center}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.ev{opacity:1;transform:none}}
 
+/* skill network */
+.sk-wrap{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:stretch}
+@media(max-width:900px){.sk-wrap{grid-template-columns:1fr}}
+.sk-graph{position:relative;background:radial-gradient(ellipse at 50% 45%,rgba(54,188,247,.07),transparent 65%),var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;height:540px}
+@media(max-width:700px){.sk-graph{height:460px}.sk-legend{gap:8px;font-size:10px;right:14px}}
+#skCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#skCanvas.drag{cursor:grabbing}
+.sk-hint{position:absolute;left:14px;top:12px;font-size:11px;color:var(--mute);pointer-events:none}
+.sk-legend{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--mute);pointer-events:none}
+.sk-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.sk-tip{position:absolute;pointer-events:none;background:#0d141c;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;opacity:0;transform:translate(-50%,calc(-100% - 14px));transition:opacity .15s;white-space:nowrap;z-index:2}
+.sk-tip.on{opacity:1}
+.sk-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px;min-height:540px}
+@media(max-width:900px){.sk-panel{min-height:0}}
+.sk-search{width:100%;background:#070b10;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);font:inherit;font-size:13px}
+.sk-search:focus{outline:none;border-color:var(--accent)}
+.sk-body{display:flex;flex-direction:column;gap:16px}
+.sk-body.swap{animation:skIn .35s ease}
+@keyframes skIn{from{opacity:0;transform:translateY(8px)}}
+.sk-head{display:flex;align-items:center;gap:16px}
+.sk-ring{position:relative;width:84px;height:84px;flex:none}
+.sk-ring svg{transform:rotate(-90deg)}
+.sk-ring circle{fill:none;stroke-width:7}
+.sk-ring .bg{stroke:var(--panel2)}
+.sk-ring .fg{stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.sk-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px}
+.sk-name{font-size:22px;font-weight:700;line-height:1.15}
+.sk-cat{display:inline-block;margin-top:6px;font-size:11px;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.sk-lvl{font-size:12px;color:var(--mute);margin-top:4px}
+.sk-panel h5{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+.sk-blurb{color:var(--mute);font-size:14px}
+.sk-used{list-style:none;display:flex;flex-direction:column;gap:7px}
+.sk-used li{font-size:13.5px;padding-left:18px;position:relative}
+.sk-used li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.sk-links{display:flex;flex-wrap:wrap;gap:6px}
+.sk-links button{font:inherit;font-size:12px;background:#070b10;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .2s,transform .2s}
+.sk-links button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.sk-links button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.sk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.sk-stats div{background:#070b10;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.sk-stats b{display:block;font-size:20px}
+.sk-stats span{font-size:11px;color:var(--mute)}
+
 /* ===== add-ons ===== */
 #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));box-shadow:0 0 10px rgba(232,194,74,.6)}
 .glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(54,188,247,.09),transparent 62%);will-change:transform}
@@ -320,9 +363,25 @@ button.btn.primary{background:var(--accent);color:#04121b}
   <div class="wrap">
     <div class="kicker mono">Toolbox</div>
     <h2>What I work with</h2>
-    <p class="sub">Filter by area.</p>
+    <p class="sub">An interactive map of my stack. Drag the nodes, hover to see how tools connect, or click a skill to see where I've used it in real projects.</p>
     <div class="tabs" id="tabs"></div>
-    <div class="skills" id="skillGrid"></div>
+    <div class="sk-wrap">
+      <div class="sk-graph reveal">
+        <canvas id="skCanvas" aria-label="Interactive skill network"></canvas>
+        <div class="sk-hint mono">drag · hover · click a node</div>
+        <div class="sk-legend mono" id="skLegend"></div>
+        <div class="sk-tip mono" id="skTip"></div>
+      </div>
+      <aside class="sk-panel reveal" aria-live="polite">
+        <input class="sk-search" id="skSearch" placeholder="Search a skill… (e.g. delta, django)" autocomplete="off" aria-label="Search skills">
+        <div class="sk-body" id="skBody"></div>
+        <div class="sk-stats mono">
+          <div><b id="skN">0</b><span>skills</span></div>
+          <div><b id="skE">0</b><span>connections</span></div>
+          <div><b>2</b><span>MS certs</span></div>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -577,33 +636,161 @@ let cur = 0, auto = setInterval(() => pick(cur = (cur + 1) % STAGES.length), 350
 const stopAuto = () => clearInterval(auto);
 pick(0);
 
-/* skills */
-const SK = [
-  ['Microsoft Fabric','data',92],['PySpark / Spark SQL','data',90],['Delta Lake','data',88],['SQL / T-SQL','data',90],['Azure Data Factory','data',82],['Databricks','data',75],['Power BI · Direct Lake','data',78],['SCD2 & dimensional modeling','data',88],['Data quality frameworks','data',85],['REST API ingestion','data',86],
-  ['Python','backend',94],['Django','backend',92],['FastAPI / Flask','backend',80],['Celery','backend',80],['GraphQL','backend',72],['PostgreSQL','backend',85],['Docker · CI/CD','backend',75],
-  ['React','frontend',75],['Tailwind CSS','frontend',78],['Framer Motion','frontend',65],['Node.js','frontend',68],
-  ['NLP (Hindi)','research',85],['Corpus validation','research',78],['RAG / LLM analytics','research',72]
+/* skills: interactive network */
+const SKCAT = {data: ['Data Engineering', '#36bcf7'], backend: ['Backend', '#3fb950'], frontend: ['Frontend', '#d2a8ff'], ai: ['AI / NLP', '#e8c24a']};
+const SKILLS = [
+  ['fabric', 'Microsoft Fabric', 'data', 95, 'My main platform: lakehouses, notebooks, pipelines and deployment pipelines end to end.', ['LEGO Group: 8-source medallion lakehouse', 'Steve Madden AU: retail lakehouse, Dev→Prod CI/CD', 'Microsoft Certified DP-700']],
+  ['pyspark', 'PySpark', 'data', 90, 'The workhorse for every Silver and Gold transformation I ship.', ['25+ PySpark notebooks for LEGO Group', 'Steve Madden sales, inventory and price models']],
+  ['sparksql', 'Spark SQL', 'data', 88, 'Set-based transforms and Gold aggregates inside notebooks.', ['Gold star schemas for Power BI', 'Sales models by channel (Myer/David Jones, The Iconic, e-com)']],
+  ['delta', 'Delta Lake', 'data', 88, 'ACID tables, MERGE upserts and time travel under every layer.', ['Delta MERGE upserts for GA4 dimensions', 'V-Order and Z-ORDER tuning at Steve Madden']],
+  ['onelake', 'OneLake', 'data', 85, 'Single storage layer behind every Fabric lakehouse I build.', ['Bronze/Silver/Gold lakehouses for both clients']],
+  ['scd2', 'SCD Type 2', 'data', 88, 'Keeping history right: open and closed versions, valid-from/valid-to.', ['SCD2 price-history pipelines (Steve Madden)', 'Fixed SCD2 date-inversion defects (LEGO)']],
+  ['dq', 'Data Quality', 'data', 85, 'Catch bad data before the business does.', ['Reusable Bronze DQ framework across 8 sources', 'Validation notebook and control-table logging']],
+  ['api', 'API Ingestion', 'data', 86, 'Incremental loads from REST APIs with watermarks and rate-limit handling.', ['Google Ads (GAQL), Meta Marketing API, GA4', 'Odoo via on-prem gateway, Shopify via SFTP']],
+  ['adf', 'Azure Data Factory', 'data', 82, 'Orchestration and copy pipelines across Azure and Fabric.', ['Fabric data pipelines and orchestration', 'ADF on Azure & Fabric (Udemy, Jan 2026)']],
+  ['databricks', 'Databricks', 'data', 75, 'Spark on Azure Databricks.', ['Databricks course (Codebasics, Dec 2025)']],
+  ['powerbi', 'Power BI', 'data', 78, 'The last mile: semantic models and reports on Gold.', ['Analytics-ready star schemas for Power BI teams']],
+  ['directlake', 'Direct Lake', 'data', 78, 'Power BI reads Delta tables directly, with no import refresh lag.', ['Direct Lake semantic models on Gold']],
+  ['sql', 'SQL / T-SQL', 'data', 90, 'SQL Server, PostgreSQL, MySQL and Fabric SQL endpoints.', ['Microsoft Certified DP-800: SQL AI Developer', 'Reconciliation queries for SAP and Tally data']],
+  ['python', 'Python', 'backend', 94, 'The language behind almost everything I build.', ['hindi-readability package on PyPI', '3 years of Python/Django products', 'Automation: Gmail→Notion sync, Zoho jobs']],
+  ['django', 'Django', 'backend', 92, 'Where I started, and still my go-to for products.', ['HR platform that cut ops costs 47% across 6 clients', 'Sales Port supply chain, 30K+ customers', 'Asset-management platform']],
+  ['fastapi', 'FastAPI', 'backend', 78, 'Lightweight async APIs and services.', ['API services alongside data platforms']],
+  ['flask', 'Flask', 'backend', 78, 'Small services, especially AI ones.', ['SaarATS LLM-driven analytics service']],
+  ['celery', 'Celery', 'backend', 80, 'Background jobs and scheduled tasks for Django.', ['django_with_celery on GitHub']],
+  ['graphql', 'GraphQL', 'backend', 72, 'Typed APIs for front ends.', ['graphql_demo on GitHub']],
+  ['postgres', 'PostgreSQL', 'backend', 85, 'Relational modeling for SaaS products and sources.', ['SaarATS multi-tenant data model', 'Odoo PostgreSQL ingestion']],
+  ['docker', 'Docker · CI/CD', 'backend', 75, 'Containers and repeatable deploys.', ['CI/CD with Git, GitHub and GitLab', 'Nginx and Docker deployments']],
+  ['react', 'React', 'frontend', 75, 'Front ends for the products I build.', ['SaarATS React/Django platform', 'Client sites and internal tools']],
+  ['tailwind', 'Tailwind CSS', 'frontend', 78, 'Fast, consistent UI styling.', ['Client sites with Tailwind and Framer Motion']],
+  ['node', 'Node.js', 'frontend', 68, 'JavaScript on the server for web builds.', ['E-commerce storefront with payments']],
+  ['nlp', 'NLP (Hindi)', 'ai', 85, 'Readability science for Devanagari text.', ['HRS metric, Pearson r = 0.81', 'Paper in IJCRM Vol. 5(3)', 'PyPI package and Hugging Face Space']],
+  ['rag', 'RAG / LLMs', 'ai', 72, 'Retrieval-augmented generation and LLM analytics.', ['RAG & Generative AI (Simplilearn)', 'LLM analytics in SaarATS']]
 ];
-const CAT = {all:'All', data:'Data Engineering', backend:'Backend', frontend:'Frontend', research:'Research'};
-const tabs = $('#tabs'), sg = $('#skillGrid');
-Object.entries(CAT).forEach(([k, v], i) => {
-  const b = document.createElement('button'); b.className = 'tab' + (i ? '' : ' on'); b.textContent = v;
-  b.onclick = () => { [...tabs.children].forEach(t => t.classList.remove('on')); b.classList.add('on'); filterSkills(k); };
-  tabs.appendChild(b);
-});
-SK.forEach(([n, c, v]) => {
-  const d = document.createElement('div'); d.className = 'skill'; d.dataset.c = c; d.dataset.v = v;
-  d.innerHTML = `<div class="row"><b>${n}</b><span class="mono">${CAT[c]}</span></div><div class="bar"><i></i></div>`;
-  sg.appendChild(d);
-});
-function filterSkills(k) {
-  [...sg.children].forEach(d => {
-    const show = k === 'all' || d.dataset.c === k;
-    d.classList.toggle('hide', !show);
-    const bar = d.querySelector('i'); bar.style.width = '0';
-    if (show) requestAnimationFrame(() => setTimeout(() => bar.style.width = d.dataset.v + '%', 30));
+const SKLINKS = 'fabric-pyspark fabric-onelake fabric-delta fabric-powerbi fabric-adf fabric-directlake fabric-dq pyspark-sparksql pyspark-delta pyspark-python pyspark-databricks pyspark-dq delta-scd2 delta-databricks delta-onelake directlake-powerbi directlake-onelake sparksql-sql sql-postgres scd2-sql api-python api-adf api-dq powerbi-sql python-django python-fastapi python-flask python-nlp python-rag django-celery django-postgres django-graphql django-react docker-django docker-fastapi react-tailwind react-node node-postgres flask-rag nlp-rag'.split(' ').map(p => p.split('-'));
+
+const SKNET = (() => {
+  const skEsc = v => String(v ?? '').replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[m]));
+  const SRM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = $('#skCanvas'), cx = cv.getContext('2d'), tip = $('#skTip'), body = $('#skBody');
+  const DPR = Math.min(devicePixelRatio || 1, 2);
+  let W = 0, H = 0, visible = false, looping = false, booted = false, filter = 'all', sel = null, hover = null, drag = null, moved = false, last = 0, t0 = 0;
+  const N = SKILLS.map(([id, name, cat, lvl, blurb, used]) => ({id, name, cat, lvl, blurb, used, x: 0, y: 0, vx: 0, vy: 0, r: 7 + (lvl - 60) / 4.2, nb: []}));
+  const byId = Object.fromEntries(N.map(n => [n.id, n]));
+  const E = SKLINKS.filter(([a, b]) => byId[a] && byId[b]).map(([a, b]) => { byId[a].nb.push(byId[b]); byId[b].nb.push(byId[a]); return {a: byId[a], b: byId[b], p: Math.random()}; });
+  $('#skN').textContent = N.length; $('#skE').textContent = E.length;
+  $('#skLegend').innerHTML = Object.values(SKCAT).map(([l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+  const col = n => SKCAT[n.cat][1];
+  const lvlName = v => v >= 90 ? 'Expert' : v >= 80 ? 'Advanced' : 'Proficient';
+  const active = n => filter === 'all' || n.cat === filter;
+
+  function size() {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function seed() { N.forEach(n => { const a = Math.random() * 6.28, d = Math.random() * 30; n.x = W / 2 + Math.cos(a) * d; n.y = H / 2 + Math.sin(a) * d; n.vx = Math.cos(a) * 9; n.vy = Math.sin(a) * 9; }); }
+  function step(dt) {
+    const small = W < 600, rest = small ? 62 : 92, rep = small ? 2000 : 4600, k = 60 * dt;
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const a = N[i], b = N[j]; let dx = b.x - a.x, dy = b.y - a.y; const d2 = Math.max(dx * dx + dy * dy, 400), d = Math.sqrt(d2);
+      const f = Math.min(8, rep / d2); dx /= d; dy /= d; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f;
+    }
+    for (const e of E) { const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.hypot(dx, dy) || .01, f = (d - rest) * .014; e.a.vx += dx / d * f; e.a.vy += dy / d * f; e.b.vx -= dx / d * f; e.b.vy -= dy / d * f; }
+    const tt = performance.now() / 1000, gx = small ? .011 : .0065, gy = small ? .009 : .0105;
+    for (const n of N) {
+      n.vx += (W / 2 - n.x) * gx + Math.sin(tt * .7 + n.r) * .03; n.vy += (H / 2 - n.y) * gy + Math.cos(tt * .6 + n.r) * .03;
+      if (n === drag) { n.vx = n.vy = 0; continue; }
+      n.vx *= .8; n.vy *= .8;
+      const sp = Math.hypot(n.vx, n.vy); if (sp > 12) { n.vx *= 12 / sp; n.vy *= 12 / sp; }
+      n.x += n.vx * k; n.y += n.vy * k;
+      const m = n.r + 34; n.x = Math.max(m, Math.min(W - m, n.x)); n.y = Math.max(n.r + 30, Math.min(H - n.r - (small ? 64 : 40), n.y));
+    }
+    for (const e of E) e.p = (e.p + dt * .55) % 1;
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    const focus = hover || sel, fset = focus ? new Set([focus, ...focus.nb]) : null;
+    const intro = Math.min(1, (performance.now() - t0) / 900);
+    // edges
+    for (const e of E) {
+      const on = focus && (e.a === focus || e.b === focus), act = active(e.a) && active(e.b);
+      cx.globalAlpha = (on ? .9 : focus ? .06 : act ? .22 : .05) * intro;
+      cx.strokeStyle = on ? col(focus) : '#8b9bb0'; cx.lineWidth = on ? 2 : 1;
+      cx.beginPath(); cx.moveTo(e.a.x, e.a.y); cx.lineTo(e.b.x, e.b.y); cx.stroke();
+      if (on) { // flowing packets along active links
+        const from = e.a === focus ? e.a : e.b, to = e.a === focus ? e.b : e.a;
+        for (const off of [0, .5]) { const p = (e.p + off) % 1, x = from.x + (to.x - from.x) * p, y = from.y + (to.y - from.y) * p;
+          cx.globalAlpha = 1; cx.save(); cx.shadowColor = col(focus); cx.shadowBlur = 12; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(x, y, 2.4, 0, 7); cx.fill(); cx.restore(); }
+      }
+    }
+    cx.globalAlpha = 1;
+    // nodes
+    const fs = W < 600 ? 10.5 : 12;
+    for (const n of N) {
+      const dim = (fset && !fset.has(n)) || !active(n), c = col(n), isF = n === focus;
+      const pulse = isF ? 1 + Math.sin(performance.now() / 260) * .08 : 1, r = n.r * pulse * intro;
+      cx.globalAlpha = dim ? .18 : 1;
+      if (isF || n === sel) { cx.beginPath(); cx.arc(n.x, n.y, r + 7, 0, 7); cx.strokeStyle = c; cx.lineWidth = 1.5; cx.globalAlpha = dim ? .1 : .5; cx.stroke(); cx.globalAlpha = dim ? .18 : 1; }
+      cx.save(); cx.shadowColor = c; cx.shadowBlur = isF ? 26 : 12;
+      const g = cx.createRadialGradient(n.x - r * .35, n.y - r * .35, r * .2, n.x, n.y, r);
+      g.addColorStop(0, '#ffffff'); g.addColorStop(.25, c); g.addColorStop(1, c + '88');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(n.x, n.y, r, 0, 7); cx.fill(); cx.restore();
+      cx.font = `${isF ? 700 : 500} ${fs}px "Space Grotesk",sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'top';
+      cx.fillStyle = dim ? '#8b9bb0' : '#e6edf3'; cx.fillText(n.name, n.x, n.y + r + 6);
+    }
+    cx.globalAlpha = 1;
+  }
+  function frame(t) {
+    const dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t;
+    step(dt); draw();
+    if (visible) requestAnimationFrame(frame); else { looping = false; last = 0; }
+  }
+  const loop = () => { if (!looping && visible) { looping = true; requestAnimationFrame(frame); } };
+
+  const at = (x, y) => { let best = null, bd = 1e9; for (const n of N) { const d = Math.hypot(n.x - x, n.y - y); if (d < n.r + 12 && d < bd) { bd = d; best = n; } } return best; };
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { const [x, y] = pos(e), n = at(x, y); moved = false; if (n) { drag = n; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); } });
+  cv.addEventListener('pointermove', e => {
+    const [x, y] = pos(e);
+    if (drag) { if (Math.hypot(drag.x - x, drag.y - y) > 3) moved = true; drag.x = x; drag.y = y; }
+    const n = drag || at(x, y); hover = e.pointerType === 'mouse' ? n : null;
+    cv.style.cursor = drag ? 'grabbing' : n ? 'pointer' : 'grab';
+    if (n && e.pointerType === 'mouse') { tip.innerHTML = `${skEsc(n.name)} · <span style="color:${col(n)}">${n.lvl}%</span>`; tip.style.left = n.x + 'px'; tip.style.top = (n.y - n.r) + 'px'; tip.classList.add('on'); } else tip.classList.remove('on');
   });
-}
+  const up = e => { if (drag && !moved) select(drag); drag = null; cv.classList.remove('drag'); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', () => { hover = null; tip.classList.remove('on'); });
+
+  function select(n) {
+    sel = n; const c = col(n), C = 2 * Math.PI * 36;
+    body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    body.innerHTML = `<div class="sk-head"><div class="sk-ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" id="skFg" cx="42" cy="42" r="36" stroke="${c}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>${n.lvl}%</b></div>
+      <div><div class="sk-name">${skEsc(n.name)}</div><span class="sk-cat mono" style="color:${c}">${SKCAT[n.cat][0]}</span><div class="sk-lvl mono">${lvlName(n.lvl)}</div></div></div>
+      <p class="sk-blurb">${skEsc(n.blurb)}</p>
+      <div><h5>Where I've used it</h5><ul class="sk-used" style="margin-top:8px">${n.used.map(u => `<li>${skEsc(u)}</li>`).join('')}</ul></div>
+      <div><h5>Connected to</h5><div class="sk-links" style="margin-top:8px">${n.nb.map(m => `<button data-id="${m.id}"><i style="background:${col(m)}"></i>${skEsc(m.name)}</button>`).join('')}</div></div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $('#skFg'); if (fg) fg.style.strokeDashoffset = C * (1 - n.lvl / 100); }));
+    body.querySelectorAll('.sk-links button').forEach(b => b.onclick = () => select(byId[b.dataset.id]));
+    if (n.vx !== undefined && !SRM) { n.vx += (Math.random() - .5) * 6; n.vy -= 4; }
+  }
+  // search
+  const sIn = $('#skSearch');
+  sIn.addEventListener('input', () => { const q = sIn.value.trim().toLowerCase(); const m = q && N.find(n => n.name.toLowerCase().includes(q) || n.id.includes(q)); if (m) select(m); });
+  sIn.addEventListener('keydown', e => { if (e.key === 'Escape') { sIn.value = ''; sIn.blur(); } });
+  // filter tabs
+  const tabs = $('#tabs');
+  [['all', 'All'], ...Object.entries(SKCAT).map(([k, v]) => [k, v[0]])].forEach(([k, label], i) => {
+    const b = document.createElement('button'); b.className = 'tab' + (i ? '' : ' on'); b.textContent = label;
+    b.onclick = () => { [...tabs.children].forEach(t => t.classList.remove('on')); b.classList.add('on'); filter = k; if (sel && !active(sel)) { const f = N.filter(active).sort((a, b) => b.lvl - a.lvl)[0]; if (f) select(f); } };
+    tabs.appendChild(b);
+  });
+  addEventListener('resize', () => { const ow = W, oh = H; size(); N.forEach(n => { n.x *= W / (ow || W); n.y *= H / (oh || H); }); });
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting;
+    if (visible) { if (!booted) { booted = true; size(); seed(); t0 = performance.now(); } loop(); }
+  }), {threshold: .15}).observe(cv);
+  size(); seed(); select(byId.fabric);
+  return {select: id => byId[id] && select(byId[id])};
+})();
 
 /* repos (live) */
 const LANG_COL = {Python:'#3572A5', HTML:'#e34c26', JavaScript:'#f1e05a', TypeScript:'#3178c6', CSS:'#563d7c', 'Jupyter Notebook':'#DA5B0B', Other:'#6e7f94'};
@@ -731,7 +918,7 @@ addEventListener('scroll', onScrollProg, {passive: true}); onScrollProg();
 /* 3D tilt + spotlight on cards */
 (() => {
   if (RM) return;
-  const SEL = '.cred,.repo,.skill,.card';
+  const SEL = '.cred,.repo,.card';
   let cur = null;
   const reset = el => { if (el) el.style.transform = ''; };
   document.addEventListener('pointermove', e => {
@@ -754,7 +941,7 @@ if (!RM) document.querySelectorAll('.btn').forEach(b => {
 });
 
 /* staggered grid entrances */
-['#credGrid', '#skillGrid'].forEach(sel => {
+['#credGrid'].forEach(sel => {
   const g = $(sel); if (!g || RM) return;
   g.classList.add('stagger');
   [...g.children].forEach((c, i) => c.style.setProperty('--i', i));
