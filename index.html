@@ -145,7 +145,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:10px;p
 .cred span{color:var(--mute);font-size:12px}
 .cred h4{font-size:16px;margin:4px 0}
 .cred p{color:var(--mute);font-size:13px}
-.cred.ms{--c:#36bcf7}.cred.aw{--c:#e8c24a}.cred.co{--c:#aab6c4}.cred.ed{--c:#3fb950}
+.cred.ms{--c:#36bcf7}.cred.aw{--c:#e8c24a}.cred.co{--c:#aab6c4}.cred.ed{--c:#3fb950}.cred.ac{--c:#d2a8ff}.cred.hide{display:none}
 footer{border-top:1px solid var(--line);padding:56px 0;text-align:center}
 footer h2{margin-bottom:14px}
 footer .hero-ctas{justify-content:center}
@@ -323,18 +323,37 @@ footer .hero-ctas{justify-content:center}
   <div class="wrap">
     <div class="kicker mono">Credentials</div>
     <h2>Certifications, awards & education</h2>
-    <p class="sub">Hover a card to see more.</p>
-    <div class="cred-grid">
-      <div class="cred ms"><span class="mono">Sep 2026 · Microsoft</span><h4>SQL AI Developer Associate</h4><p>DP-800 · Microsoft Certified</p></div>
-      <div class="cred ms"><span class="mono">Feb 2026 · Microsoft</span><h4>Fabric Data Engineer Associate</h4><p>DP-700 · Microsoft Certified</p></div>
+    <p class="sub">Every certification, award and milestone. Filter by type.</p>
+    <div class="tabs" id="credTabs">
+      <button class="tab on" data-f="all">All</button>
+      <button class="tab" data-f="ms">Certifications</button>
+      <button class="tab" data-f="aw">Awards</button>
+      <button class="tab" data-f="ac">Achievements</button>
+      <button class="tab" data-f="co">Courses</button>
+      <button class="tab" data-f="ed">Education</button>
+    </div>
+    <div class="cred-grid" id="credGrid">
+      <div class="cred ms"><span class="mono">Sep 2026 · Microsoft</span><h4>🎓 SQL AI Developer Associate</h4><p>DP-800 · Microsoft Certified · ID 71A589ACBB91134</p></div>
+      <div class="cred ms"><span class="mono">Feb 2026 · Microsoft</span><h4>🎓 Fabric Data Engineer Associate</h4><p>DP-700 · Microsoft Certified</p></div>
       <div class="cred aw"><span class="mono">Aug 2026 · ScaleupAlly</span><h4>🏆 Impact Award</h4><p>For data engineering project delivery</p></div>
       <div class="cred aw"><span class="mono">Mar 2025 · ScaleupAlly</span><h4>⭐ Spot Award</h4><p>ScaleupAlly</p></div>
-      <div class="cred aw"><span class="mono">Mar 2024 · Sort String</span><h4>🥇 MVP Award</h4><p>Sort String Solutions LLP</p></div>
-      <div class="cred aw"><span class="mono">Apr 2023 · Sort String</span><h4>Employee of the Month</h4><p>Sort String Solutions LLP</p></div>
-      <div class="cred co"><span class="mono">2025 – 2026</span><h4>Courses</h4><p>Azure Data Factory on Azure & Fabric (Udemy) · Databricks (Codebasics) · RAG & Generative AI (Simplilearn) · Python & SQL with AI (be10X)</p></div>
-      <div class="cred ed"><span class="mono">In progress</span><h4>M.Tech, Computer Science</h4><p>Sagar Institute of Technology & Management (AKTU), Noida</p></div>
-      <div class="cred ed"><span class="mono">2021 – 2023</span><h4>B.Tech, Computer Science</h4><p>Seth Vishambhar Nath, Lucknow (AKTU)</p></div>
-      <div class="cred ed"><span class="mono">2017 – 2020</span><h4>Diploma, Computer Science</h4><p>MMIT, Sant Kabir Nagar (BTEUP) · Honours</p></div>
+      <div class="cred aw"><span class="mono">Mar 2024 · Sort String Solutions</span><h4>🥇 MVP Award</h4><p>Sort String Solutions LLP</p></div>
+      <div class="cred aw"><span class="mono">Apr 2023 · Sort String Solutions</span><h4>🌟 Employee of the Month</h4><p>Sort String Solutions LLP</p></div>
+      <div class="cred aw"><span class="mono">Aug 2020 · MMIT</span><h4>🎖️ Honours, Diploma in CS</h4><p>MMIT, Sant Kabir Nagar</p></div>
+      <div class="cred ac"><span class="mono">Jun 2026 · IJCRM</span><h4>📄 Published research paper</h4><p>"HRS: A Devanagari-Aware Readability Metric for Hindi Text", IJCRM Vol. 5(3), pp. 556–560</p></div>
+      <div class="cred ac"><span class="mono">PyPI · Hugging Face</span><h4>📦 Open-source package</h4><p>hindi-readability on PyPI, with a live Hugging Face Space demo and a Zenodo preprint</p></div>
+      <div class="cred ac"><span class="mono">ScaleupAlly</span><h4>🏗️ 8-source Fabric lakehouse</h4><p>25+ PySpark notebooks shipped for LEGO Group</p></div>
+      <div class="cred ac"><span class="mono">Sort String Solutions</span><h4>📉 47% ops cost reduction</h4><p>HR platform rolled out across 6 client deployments</p></div>
+      <div class="cred ac"><span class="mono">Sort String Solutions</span><h4>🚚 30K+ customers served</h4><p>D2C supply-chain platform with 500+ logistics operations</p></div>
+      <div class="cred co"><span class="mono">Jan 2026 · Udemy</span><h4>Azure Data Factory</h4><p>Data Engineering on Azure and Fabric</p></div>
+      <div class="cred co"><span class="mono">Dec 2025 · Codebasics</span><h4>Databricks</h4><p>Codebasics</p></div>
+      <div class="cred co"><span class="mono">Aug 2025 · Simplilearn</span><h4>RAG &amp; Generative AI</h4><p>Retrieval-Augmented Generation · Generative AI</p></div>
+      <div class="cred co"><span class="mono">2025 · be10X</span><h4>Python with AI · SQL with AI</h4><p>AI for Techies by be10X</p></div>
+      <div class="cred co"><span class="mono">May 2021 · TCA Gurgaon</span><h4>Master in Data Science</h4><p>TCA Gurgaon</p></div>
+      <div class="cred co"><span class="mono">Great Learning</span><h4>Cloud Foundations</h4><p>Great Learning</p></div>
+      <div class="cred ed"><span class="mono">In progress</span><h4>M.Tech, Computer Science</h4><p>Sagar Institute of Technology &amp; Management (AKTU), Noida</p></div>
+      <div class="cred ed"><span class="mono">2021 – 2023</span><h4>B.Tech, Computer Science</h4><p>Seth Vishambhar Nath, Lucknow (AKTU) · 76%</p></div>
+      <div class="cred ed"><span class="mono">2017 – 2020</span><h4>Diploma, Computer Science</h4><p>MMIT, Sant Kabir Nagar (BTEUP) · 82% · Honours</p></div>
     </div>
   </div>
 </section>
@@ -528,6 +547,12 @@ function drawScatter() {
   svg.innerHTML = html; requestAnimationFrame(() => svg.querySelectorAll('circle').forEach(c => c.setAttribute('opacity', '.85')));
   let v = 0; const iv = setInterval(() => { v += .03; if (v >= .81) { v = .81; clearInterval(iv); } $('#rCount').textContent = v.toFixed(2); }, 30);
 }
+
+/* credentials filter */
+document.querySelectorAll('#credTabs .tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('#credTabs .tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('#credGrid .cred').forEach(c => c.classList.toggle('hide', t.dataset.f !== 'all' && !c.classList.contains(t.dataset.f)));
+});
 
 /* experience accordion */
 document.querySelectorAll('.job').forEach(j => j.onclick = e => { if (e.target.closest('a')) return; j.classList.toggle('open'); });
