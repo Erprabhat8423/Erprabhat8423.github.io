@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prabhat Chaudhary — Data Engineer</title>
+<meta name="description" content="Prabhat Chaudhary — Data Engineer working on Microsoft Fabric, PySpark and Delta Lake. NLP researcher behind hindi-readability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1016; --panel:#111923; --panel2:#16212d; --line:#223142;
+  --text:#e6edf3; --mute:#8b9bb0; --accent:#36bcf7;
+  --bronze:#c98a4b; --silver:#aab6c4; --gold:#e8c24a; --ok:#3fb950;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin-bottom:8px}
+.kicker{color:var(--accent);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.sub{color:var(--mute);max-width:620px;margin-bottom:40px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(10px);background:rgba(11,16,22,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font-weight:700;text-decoration:none}
+nav .logo span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;color:var(--mute);font-size:14px;transition:color .2s}
+nav ul a:hover,nav ul a.active{color:var(--text)}
+@media(max-width:720px){nav ul{display:none}}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:64px}
+#grid{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-inner{position:relative;z-index:2}
+.hero-inner h1{font-size:clamp(40px,7vw,78px);line-height:1.02;letter-spacing:-.035em;margin-bottom:22px}
+.hero-inner h1 em{font-style:normal;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-size:clamp(15px,2vw,19px);color:var(--accent);min-height:30px}
+.typed::after{content:'▌';animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero-ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:500;transition:transform .15s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#04121b;border-color:var(--accent)}
+.stats{display:flex;gap:36px;margin-top:56px;flex-wrap:wrap}
+.stat b{display:block;font-size:30px}
+.stat span{color:var(--mute);font-size:13px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch;position:relative}
+@media(max-width:820px){.pipe{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 18px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;margin:0 10px}
+.stage:hover{transform:translateY(-4px)}
+.stage.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 12px 40px -12px var(--c)}
+.stage .dot{width:12px;height:12px;border-radius:50%;background:var(--c);margin-bottom:14px;box-shadow:0 0 14px var(--c)}
+.stage h3{font-size:18px}
+.stage p{color:var(--mute);font-size:13px}
+.flow{height:3px;background:var(--line);margin:22px 10px 0;border-radius:3px;overflow:hidden;position:relative}
+.flow i{position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:flow 2.4s linear infinite}
+@keyframes flow{to{left:100%}}
+.detail{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:200px}
+@media(max-width:820px){.detail{grid-template-columns:1fr}}
+.detail h4{font-size:20px;margin-bottom:8px}
+.detail ul{list-style:none;color:var(--mute)}
+.detail li{padding:5px 0 5px 20px;position:relative}
+.detail li::before{content:'→';position:absolute;left:0;color:var(--accent)}
+pre.code{background:#070b10;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:12.5px;overflow:auto;color:#b8c7d9;line-height:1.55}
+.k{color:#ff7b72}.s{color:#a5d6ff}.f{color:#d2a8ff}.c{color:#6e7f94}
+
+/* skills */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:14px;transition:all .2s}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:opacity .3s,transform .3s}
+.skill.hide{display:none}
+.skill .row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px}
+.skill .row span{color:var(--mute);font-size:12px}
+.bar{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7ee0ff);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* repos */
+.repo-tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text);font:inherit}
+.search:focus{outline:none;border-color:var(--accent)}
+select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text);font:inherit}
+.repo-layout{display:grid;grid-template-columns:1fr 280px;gap:22px}
+@media(max-width:900px){.repo-layout{grid-template-columns:1fr}}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-content:start}
+.repo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--accent);transform:translateY(-3px)}
+.repo h4{font-size:16px;color:var(--accent);word-break:break-word}
+.repo p{color:var(--mute);font-size:13.5px;flex:1}
+.repo .meta{display:flex;gap:14px;font-size:12px;color:var(--mute);align-items:center}
+.lang-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;align-self:start;position:sticky;top:84px}
+.side h4{font-size:14px;color:var(--mute);font-weight:500;margin-bottom:14px}
+#donut{display:block;margin:0 auto 14px}
+.legend{list-style:none;font-size:13px}
+.legend li{display:flex;justify-content:space-between;padding:4px 6px;border-radius:6px;cursor:pointer}
+.legend li:hover,.legend li.on{background:var(--panel2)}
+.empty{color:var(--mute);padding:30px;text-align:center;grid-column:1/-1}
+
+/* research */
+.research{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start}
+@media(max-width:860px){.research{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--mute)}
+.copy{display:flex;align-items:center;justify-content:space-between;background:#070b10;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:18px;font-size:14px}
+.copy button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:7px;padding:6px 12px;cursor:pointer;font:inherit;font-size:12px}
+.metric{display:flex;align-items:baseline;gap:10px;margin:10px 0}
+.metric b{font-size:46px;letter-spacing:-.03em;color:var(--gold)}
+
+/* timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 34px;opacity:0;transform:translateY(16px);transition:all .6s}
+.ev.in{opacity:1;transform:none}
+.ev::before{content:'';position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.ev h4{font-size:17px}
+.ev span{color:var(--mute);font-size:13px}
+.ev p{color:var(--mute);font-size:14px;margin-top:4px}
+
+.job{cursor:pointer}
+.job h4::after{content:' +';color:var(--accent);font-weight:400}
+.job.open h4::after{content:' −'}
+.job .more{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.job.open .more{max-height:1400px}
+.job .more ul{list-style:none;margin:8px 0 4px}
+.job .more li{color:var(--mute);font-size:14px;padding:4px 0 4px 18px;position:relative}
+.job .more li::before{content:'→';position:absolute;left:0;color:var(--accent)}
+.proj{margin-top:12px;font-size:14px}
+.proj b{color:var(--gold)}
+.cred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cred{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:18px;transition:transform .2s,box-shadow .2s}
+.cred:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 34px -16px var(--c)}
+.cred span{color:var(--mute);font-size:12px}
+.cred h4{font-size:16px;margin:4px 0}
+.cred p{color:var(--mute);font-size:13px}
+.cred.ms{--c:#36bcf7}.cred.aw{--c:#e8c24a}.cred.co{--c:#aab6c4}.cred.ed{--c:#3fb950}
+footer{border-top:1px solid var(--line);padding:56px 0;text-align:center}
+footer h2{margin-bottom:14px}
+footer .hero-ctas{justify-content:center}
+.small{color:var(--mute);font-size:12px;margin-top:40px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.ev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo mono" href="#hero">prabhat<span>.</span>dev</a>
+    <ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#repos">Repos</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#journey">Experience</a></li>
+      <li><a href="#creds">Credentials</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="hero">
+  <canvas id="grid"></canvas>
+  <div class="wrap hero-inner">
+    <div class="kicker mono">Data Engineer · NLP Researcher · Noida, India</div>
+    <h1>I move data from<br><em>Bronze to Gold.</em></h1>
+    <div class="typed mono" id="typed"></div>
+    <div class="hero-ctas">
+      <a class="btn primary" href="#repos">Explore my repos ↓</a>
+      <a class="btn" href="https://github.com/Erprabhat8423" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://pypi.org/project/hindi-readability/" target="_blank" rel="noopener">PyPI ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="count" data-to="5" data-suf="+">0</b><span>years building software & data</span></div>
+      <div class="stat"><b class="count" data-to="8" data-suf="">0</b><span>sources unified at LEGO Group</span></div>
+      <div class="stat"><b class="count" data-to="25" data-suf="+">0</b><span>PySpark notebooks shipped</span></div>
+      <div class="stat"><b class="count" data-to="47" data-suf="%">0</b><span>ops cost cut (HR platform)</span></div>
+      <div class="stat"><b id="s-repos">—</b><span>public repos</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="kicker mono">How I build</div>
+    <h2>Medallion architecture, layer by layer</h2>
+    <p class="sub">Click a stage to see what happens there and what the code looks like.</p>
+
+    <div class="pipe" id="pipe"></div>
+    <div class="flow"><i></i></div>
+    <div class="detail reveal" id="detail"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker mono">Toolbox</div>
+    <h2>What I work with</h2>
+    <p class="sub">Filter by area.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section id="repos">
+  <div class="wrap">
+    <div class="kicker mono">Live from GitHub</div>
+    <h2>Repositories</h2>
+    <p class="sub">Pulled live from the GitHub API. Search, sort, or click a language in the chart to filter.</p>
+    <div class="repo-tools">
+      <input class="search" id="q" placeholder="Search repos…" aria-label="Search repositories">
+      <select id="sort" aria-label="Sort">
+        <option value="updated">Recently updated</option>
+        <option value="stars">Most stars</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="repo-layout">
+      <div class="repos" id="repoGrid"><div class="empty">Loading repositories…</div></div>
+      <aside class="side">
+        <h4>Languages across repos</h4>
+        <svg id="donut" width="180" height="180" viewBox="0 0 180 180"></svg>
+        <ul class="legend" id="legend"></ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="kicker mono">Research</div>
+    <h2>hindi-readability</h2>
+    <p class="sub">Readability formulas like Flesch were built for English. Hindi needed one that understands Devanagari.</p>
+    <div class="research">
+      <div class="card reveal">
+        <h3 style="margin-bottom:10px">Devanagari-aware readability scoring</h3>
+        <p style="color:var(--mute)">This is the first practical Python implementation of readability scoring for Hindi text. It scores difficulty from features specific to the script, such as conjunct density and matra complexity, rather than English syllable rules.</p>
+        <div class="chips">
+          <span class="chip">3 original formulas</span><span class="chip">zero dependencies</span>
+          <span class="chip">49-sentence corpus</span><span class="chip">published in IJCRM</span>
+        </div>
+        <div class="copy mono"><span>pip install hindi-readability</span><button id="copyBtn">Copy</button></div>
+        <div class="hero-ctas" style="margin-top:20px">
+          <a class="btn" href="https://github.com/Erprabhat8423/hindi-readability" target="_blank" rel="noopener">Source ↗</a>
+          <a class="btn" href="https://doi.org/10.5281/zenodo.19152394" target="_blank" rel="noopener">Zenodo preprint ↗</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="kicker mono">Validation</div>
+        <div class="metric"><b id="rCount">0.00</b><span style="color:var(--mute)">Pearson r</span></div>
+        <p style="color:var(--mute);font-size:14px">This is the correlation between HRS scores and human difficulty judgements on the validation corpus.</p>
+        <svg viewBox="0 0 300 160" width="100%" style="margin-top:16px" id="scatter" aria-label="Illustrative correlation chart"></svg>
+        <p style="color:var(--mute);font-size:11px;margin-top:6px">The scatter is illustrative. It shows the shape of a strong positive correlation, not the corpus data points.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="kicker mono">Experience</div>
+    <h2>Where I've worked</h2>
+    <p class="sub">From Django backends to enterprise lakehouses. Click a role to expand it.</p>
+    <div class="tl" id="tl">
+      <div class="ev job open">
+        <span class="mono">Nov 2024 – Present · Noida</span>
+        <h4>Data Engineer (SDE-II) · ScaleupAlly</h4>
+        <div class="more">
+          <div class="proj"><b>LEGO Group</b>: multi-source marketing & commerce analytics on Microsoft Fabric</div>
+          <ul>
+            <li>Built a medallion lakehouse that unifies 8 sources: Magento, SAP HANA, GA4, Google Ads, Meta Ads, XpandRetail, iVend POS and budget files. Delivered 25+ PySpark notebooks across the Silver and Gold layers.</li>
+            <li>Built a reusable Bronze data-quality framework that runs schema, duplicate, null, freshness and KPI checks and logs the results to a central control table.</li>
+            <li>Ingested Google Ads and Meta Ads data with watermark-driven incremental loads, and fixed the rate-limit failures. Built GA4 dimensions with surrogate keys and Delta MERGE.</li>
+            <li>Built registry-driven monitoring with HTML email alerts. Led discovery for all 8 sources and recommended F64 capacity.</li>
+          </ul>
+          <div class="proj"><b>Steve Madden Australia</b>: retail lakehouse on Microsoft Fabric</div>
+          <ul>
+            <li>Built Bronze ingestion from Odoo (through an on-premises gateway), Shopify/Matrixify (over SFTP) and SPS Commerce.</li>
+            <li>Built SCD Type 2 price history and Gold inventory snapshots with date spines, gap-filling and Sydney time-zone conversion.</li>
+            <li>Tuned Delta tables with V-Order and Z-ORDER. Standardised a 14-field logging schema and set up a Dev→Prod deployment pipeline.</li>
+            <li>Orchestrated pipelines with Power Automate, using Entra ID service principals.</li>
+          </ul>
+          <div class="proj"><b>SaarATS</b>: multi-tenant SaaS talent platform</div>
+          <ul><li>Designed the PostgreSQL multi-tenant data model and built a Flask service for LLM-driven analytics.</li></ul>
+        </div>
+      </div>
+      <div class="ev job">
+        <span class="mono">Jul 2024 – Oct 2024 · Lucknow</span>
+        <h4>Team Lead · Sort String Solutions</h4>
+        <div class="more"><ul><li>Led the data and application layer of Sales Port, a D2C supply-chain platform covering orders, subscriptions, invoicing and logistics for 30K+ customers and 500+ logistics operations.</li></ul></div>
+      </div>
+      <div class="ev job">
+        <span class="mono">Feb 2024 – Jun 2024 · Lucknow</span>
+        <h4>Assistant Team Lead · Sort String Solutions</h4>
+        <div class="more"><ul><li>Designed the relational model and reconciliation pipelines for a B2B supply-chain platform. Integrated SAP and Tally financial data and automated invoice and challan generation with barcode tracking.</li></ul></div>
+      </div>
+      <div class="ev job">
+        <span class="mono">Aug 2021 – Jan 2024 · Lucknow</span>
+        <h4>Python & Django Developer · Sort String Solutions</h4>
+        <div class="more"><ul>
+          <li>Built the data model and ETL for an HR platform covering leave, geo-tagged attendance and payroll. Overtime controls built on its data cut operational costs by 47% across 6 client deployments.</li>
+          <li>Designed the asset-lifecycle data model for an asset-management platform covering allocation, depreciation and real-time tracking.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creds">
+  <div class="wrap">
+    <div class="kicker mono">Credentials</div>
+    <h2>Certifications, awards & education</h2>
+    <p class="sub">Hover a card to see more.</p>
+    <div class="cred-grid">
+      <div class="cred ms"><span class="mono">Sep 2026 · Microsoft</span><h4>SQL AI Developer Associate</h4><p>Microsoft Certified</p></div>
+      <div class="cred ms"><span class="mono">Feb 2026 · Microsoft</span><h4>Fabric Data Engineer Associate</h4><p>DP-700 · Microsoft Certified</p></div>
+      <div class="cred aw"><span class="mono">Aug 2026 · ScaleupAlly</span><h4>🏆 Impact Award</h4><p>For data engineering project delivery</p></div>
+      <div class="cred aw"><span class="mono">Mar 2025 · ScaleupAlly</span><h4>⭐ Spot Award</h4><p>ScaleupAlly</p></div>
+      <div class="cred aw"><span class="mono">Mar 2024 · Sort String</span><h4>🥇 MVP Award</h4><p>Sort String Solutions LLP</p></div>
+      <div class="cred aw"><span class="mono">Apr 2023 · Sort String</span><h4>Employee of the Month</h4><p>Sort String Solutions LLP</p></div>
+      <div class="cred co"><span class="mono">2025 – 2026</span><h4>Courses</h4><p>Azure Data Factory on Azure & Fabric (Udemy) · Databricks (Codebasics) · RAG & Generative AI (Simplilearn) · Python & SQL with AI (be10X)</p></div>
+      <div class="cred ed"><span class="mono">In progress</span><h4>M.Tech, Computer Science</h4><p>Sagar Institute of Technology & Management (AKTU), Noida</p></div>
+      <div class="cred ed"><span class="mono">2021 – 2023</span><h4>B.Tech, Computer Science</h4><p>Seth Vishambhar Nath, Lucknow (AKTU)</p></div>
+      <div class="cred ed"><span class="mono">2017 – 2020</span><h4>Diploma, Computer Science</h4><p>MMIT, Sant Kabir Nagar (BTEUP) · Honours</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="kicker mono">Open to Data Engineer roles</div>
+    <h2>Let's build something that scales.</h2>
+    <div class="hero-ctas">
+      <a class="btn primary" href="https://www.linkedin.com/in/prabhatchaudhary02" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="mailto:raja1999chaudhary@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/Erprabhat8423" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="small mono">© <span id="yr"></span> Prabhat Chaudhary</p>
+  </div>
+</footer>
+
+<script>
+const USER = 'Erprabhat8423';
+const $ = s => document.querySelector(s);
+
+/* nav */
+addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 10));
+$('#yr').textContent = new Date().getFullYear();
+
+/* hero grid: drifting data packets */
+(() => {
+  const c = $('#grid'), x = c.getContext('2d');
+  let w, h, pts = [], mouse = {x: -999, y: -999};
+  const size = () => { w = c.width = c.offsetWidth * devicePixelRatio; h = c.height = c.offsetHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  c.parentElement.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); mouse = {x:(e.clientX-r.left)*devicePixelRatio, y:(e.clientY-r.top)*devicePixelRatio}; });
+  const cols = ['#c98a4b', '#aab6c4', '#e8c24a', '#36bcf7'];
+  for (let i = 0; i < 70; i++) pts.push({x: Math.random(), y: Math.random(), v: .0004 + Math.random() * .0012, c: cols[i % 4]});
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function draw() {
+    x.clearRect(0, 0, w, h);
+    const g = 48 * devicePixelRatio;
+    x.strokeStyle = 'rgba(34,49,66,.45)'; x.lineWidth = 1;
+    for (let i = 0; i < w; i += g) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); }
+    for (let j = 0; j < h; j += g) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
+    pts.forEach(p => {
+      if (!reduce) p.x += p.v; if (p.x > 1) p.x = 0;
+      const px = p.x * w, py = Math.round(p.y * h / g) * g;
+      const d = Math.hypot(px - mouse.x, py - mouse.y), boost = d < 160 * devicePixelRatio ? 2.2 : 1;
+      x.fillStyle = p.c; x.globalAlpha = .85;
+      x.fillRect(px, py - 2 * boost, 14 * boost, 4 * boost);
+      x.globalAlpha = 1;
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* typed */
+(() => {
+  const lines = ['Building medallion lakehouses on Microsoft Fabric', 'PySpark · Delta Lake · Azure Data Factory', 'Watermark-driven incremental loads + SCD Type 2', 'Python / Django backends since day one', 'Researching Hindi text readability (HRS)'];
+  let li = 0, ci = 0, del = false; const el = $('#typed');
+  (function tick() {
+    const t = lines[li];
+    el.textContent = t.slice(0, ci);
+    if (!del && ci < t.length) ci++;
+    else if (!del) { del = true; return setTimeout(tick, 1600); }
+    else if (ci > 0) ci--;
+    else { del = false; li = (li + 1) % lines.length; }
+    setTimeout(tick, del ? 22 : 48);
+  })();
+})();
+
+/* pipeline */
+const STAGES = [
+  {n:'Sources', c:'#36bcf7', t:'ERP, e-commerce, ad platforms', d:['APIs, files and databases land through pipelines','Metadata-driven ingestion config','Schema drift detection at the edge'],
+   code:`<span class="c"># metadata-driven copy</span>\n<span class="k">for</span> src <span class="k">in</span> config[<span class="s">"sources"</span>]:\n    pipeline.<span class="f">copy</span>(src, <span class="s">"bronze/"</span> + src.name)`},
+  {n:'Bronze', c:'#c98a4b', t:'Raw, append-only', d:['Data lands exactly as received','Ingestion timestamp and source lineage columns','Replayable history'],
+   code:`df = spark.read.<span class="f">json</span>(landing_path)\n(df.<span class="f">withColumn</span>(<span class="s">"_ingested_at"</span>, <span class="f">current_timestamp</span>())\n   .write.<span class="f">mode</span>(<span class="s">"append"</span>).<span class="f">saveAsTable</span>(<span class="s">"bronze.orders"</span>))`},
+  {n:'Silver', c:'#aab6c4', t:'Cleaned & conformed', d:['Dedup, typing, null handling','Watermark-driven incremental loads','Delta MERGE upserts'],
+   code:`wm = <span class="f">get_watermark</span>(<span class="s">"orders"</span>)\nnew = bronze.<span class="f">filter</span>(<span class="f">col</span>(<span class="s">"_ingested_at"</span>) > wm)\nsilver.<span class="f">alias</span>(<span class="s">"t"</span>).<span class="f">merge</span>(new.<span class="f">alias</span>(<span class="s">"s"</span>), <span class="s">"t.id = s.id"</span>)\n  .<span class="f">whenMatchedUpdateAll</span>().<span class="f">whenNotMatchedInsertAll</span>().<span class="f">execute</span>()`},
+  {n:'Gold', c:'#e8c24a', t:'Business-ready star schema', d:['Facts and conformed dimensions','SCD Type 2 history on dimensions','Aggregates tuned for reporting'],
+   code:`<span class="c"># SCD2: close old row, insert new version</span>\ndim.<span class="f">merge</span>(changes, <span class="s">"t.key = s.key AND t.is_current"</span>)\n  .<span class="f">whenMatchedUpdate</span>(set={<span class="s">"is_current"</span>: <span class="s">"false"</span>,\n                     <span class="s">"valid_to"</span>: <span class="s">"s.valid_from"</span>})`},
+  {n:'Serve', c:'#3fb950', t:'Direct Lake → Power BI', d:['Direct Lake semantic models','No import refresh lag','Self-serve dashboards for stakeholders'],
+   code:`<span class="c">-- SQL analytics endpoint</span>\n<span class="k">SELECT</span> d.month, <span class="f">SUM</span>(f.revenue)\n<span class="k">FROM</span> gold.fact_sales f\n<span class="k">JOIN</span> gold.dim_date d <span class="k">ON</span> f.date_key = d.date_key\n<span class="k">GROUP BY</span> d.month`}
+];
+const pipe = $('#pipe');
+STAGES.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'stage'; el.style.setProperty('--c', s.c); el.tabIndex = 0;
+  el.innerHTML = `<div class="dot"></div><h3>${s.n}</h3><p>${s.t}</p>`;
+  el.onclick = el.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; pick(i); stopAuto(); };
+  pipe.appendChild(el);
+});
+function pick(i) {
+  [...pipe.children].forEach((c, j) => c.classList.toggle('on', i === j));
+  const s = STAGES[i];
+  $('#detail').innerHTML = `<div><div class="kicker mono" style="color:${s.c}">Stage ${i + 1} / ${STAGES.length}</div><h4>${s.n}: ${s.t}</h4><ul>${s.d.map(x => `<li>${x}</li>`).join('')}</ul></div><pre class="code mono">${s.code}</pre>`;
+}
+let cur = 0, auto = setInterval(() => pick(cur = (cur + 1) % STAGES.length), 3500);
+const stopAuto = () => clearInterval(auto);
+pick(0);
+
+/* skills */
+const SK = [
+  ['Microsoft Fabric','data',92],['PySpark / Spark SQL','data',90],['Delta Lake','data',88],['SQL / T-SQL','data',90],['Azure Data Factory','data',82],['Databricks','data',75],['Power BI · Direct Lake','data',78],['SCD2 & dimensional modeling','data',88],['Data quality frameworks','data',85],['REST API ingestion','data',86],
+  ['Python','backend',94],['Django','backend',92],['FastAPI / Flask','backend',80],['Celery','backend',80],['GraphQL','backend',72],['PostgreSQL','backend',85],['Docker · CI/CD','backend',75],
+  ['React','frontend',75],['Tailwind CSS','frontend',78],['Framer Motion','frontend',65],['Node.js','frontend',68],
+  ['NLP (Hindi)','research',85],['Corpus validation','research',78],['RAG / LLM analytics','research',72]
+];
+const CAT = {all:'All', data:'Data Engineering', backend:'Backend', frontend:'Frontend', research:'Research'};
+const tabs = $('#tabs'), sg = $('#skillGrid');
+Object.entries(CAT).forEach(([k, v], i) => {
+  const b = document.createElement('button'); b.className = 'tab' + (i ? '' : ' on'); b.textContent = v;
+  b.onclick = () => { [...tabs.children].forEach(t => t.classList.remove('on')); b.classList.add('on'); filterSkills(k); };
+  tabs.appendChild(b);
+});
+SK.forEach(([n, c, v]) => {
+  const d = document.createElement('div'); d.className = 'skill'; d.dataset.c = c; d.dataset.v = v;
+  d.innerHTML = `<div class="row"><b>${n}</b><span class="mono">${CAT[c]}</span></div><div class="bar"><i></i></div>`;
+  sg.appendChild(d);
+});
+function filterSkills(k) {
+  [...sg.children].forEach(d => {
+    const show = k === 'all' || d.dataset.c === k;
+    d.classList.toggle('hide', !show);
+    const bar = d.querySelector('i'); bar.style.width = '0';
+    if (show) requestAnimationFrame(() => setTimeout(() => bar.style.width = d.dataset.v + '%', 30));
+  });
+}
+
+/* repos (live) */
+const LANG_COL = {Python:'#3572A5', HTML:'#e34c26', JavaScript:'#f1e05a', TypeScript:'#3178c6', CSS:'#563d7c', 'Jupyter Notebook':'#DA5B0B', Other:'#6e7f94'};
+let REPOS = [], langFilter = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pretty = n => n.replace(/[_-]/g, ' ');
+const ago = d => { const days = (Date.now() - new Date(d)) / 864e5; return days < 30 ? Math.round(days) + 'd ago' : days < 365 ? Math.round(days / 30) + 'mo ago' : Math.round(days / 365) + 'y ago'; };
+
+async function loadRepos() {
+  try {
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('repos') || 'null'); } catch (e) {}
+    if (cached) REPOS = cached;
+    else {
+      const r = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`);
+      if (!r.ok) throw new Error(r.status);
+      REPOS = (await r.json()).filter(x => !x.fork && x.name !== USER && !x.name.endsWith('.github.io'));
+      try { sessionStorage.setItem('repos', JSON.stringify(REPOS)); } catch (e) {}
+    }
+    $('#s-repos').textContent = REPOS.length;
+    renderRepos(); renderDonut();
+  } catch (e) {
+    $('#repoGrid').innerHTML = `<div class="empty">Couldn't reach the GitHub API right now. <a href="https://github.com/${USER}?tab=repositories">See repos on GitHub ↗</a></div>`;
+  }
+}
+function renderRepos() {
+  const q = $('#q').value.toLowerCase(), s = $('#sort').value;
+  let list = REPOS.filter(r => (!langFilter || (r.language || 'Other') === langFilter) &&
+    (r.name + ' ' + (r.description || '') + ' ' + (r.topics || []).join(' ')).toLowerCase().includes(q));
+  list.sort((a, b) => s === 'stars' ? b.stargazers_count - a.stargazers_count : s === 'name' ? a.name.localeCompare(b.name) : new Date(b.pushed_at) - new Date(a.pushed_at));
+  $('#repoGrid').innerHTML = list.length ? list.map(r => {
+    const l = r.language || 'Other';
+    return `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+      <h4 class="mono">${esc(pretty(r.name))}</h4>
+      <p>${esc(r.description) || '<i>No description yet</i>'}</p>
+      <div class="meta"><span><i class="lang-dot" style="background:${LANG_COL[l] || LANG_COL.Other}"></i>${esc(l)}</span><span>★ ${r.stargazers_count}</span><span>${ago(r.pushed_at)}</span></div>
+    </a>`;
+  }).join('') : '<div class="empty">No repos match.</div>';
+}
+function renderDonut() {
+  const counts = {}; REPOS.forEach(r => { const l = r.language || 'Other'; counts[l] = (counts[l] || 0) + 1; });
+  const tot = REPOS.length, entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const svg = $('#donut'), R = 70, C = 2 * Math.PI * R; let off = 0;
+  svg.innerHTML = `<circle cx="90" cy="90" r="${R}" fill="none" stroke="#16212d" stroke-width="22"/>` +
+    entries.map(([l, n]) => { const len = n / tot * C, el = `<circle data-l="${esc(l)}" cx="90" cy="90" r="${R}" fill="none" stroke="${LANG_COL[l] || LANG_COL.Other}" stroke-width="22" stroke-dasharray="${len - 2} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)" style="cursor:pointer;transition:opacity .2s"/>`; off += len; return el; }).join('') +
+    `<text x="90" y="86" text-anchor="middle" fill="#e6edf3" font-size="26" font-weight="700">${tot}</text><text x="90" y="106" text-anchor="middle" fill="#8b9bb0" font-size="11">repos</text>`;
+  $('#legend').innerHTML = entries.map(([l, n]) => `<li data-l="${esc(l)}"><span><i class="lang-dot" style="background:${LANG_COL[l] || LANG_COL.Other}"></i>${esc(l)}</span><span>${Math.round(n / tot * 100)}%</span></li>`).join('');
+  const toggle = l => { langFilter = langFilter === l ? null : l; syncLang(); renderRepos(); };
+  svg.querySelectorAll('circle[data-l]').forEach(c => c.onclick = () => toggle(c.dataset.l));
+  $('#legend').querySelectorAll('li').forEach(li => li.onclick = () => toggle(li.dataset.l));
+}
+function syncLang() {
+  $('#legend').querySelectorAll('li').forEach(li => li.classList.toggle('on', li.dataset.l === langFilter));
+  $('#donut').querySelectorAll('circle[data-l]').forEach(c => c.style.opacity = !langFilter || c.dataset.l === langFilter ? 1 : .2);
+}
+$('#q').oninput = renderRepos; $('#sort').onchange = renderRepos;
+loadRepos();
+
+/* research */
+$('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText('pip install hindi-readability'); $('#copyBtn').textContent = 'Copied ✓'; } catch (e) { $('#copyBtn').textContent = 'Select & copy'; } setTimeout(() => $('#copyBtn').textContent = 'Copy', 1800); };
+function drawScatter() {
+  const svg = $('#scatter'); let s = 7, rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  let html = '<line x1="20" y1="140" x2="290" y2="140" stroke="#223142"/><line x1="20" y1="10" x2="20" y2="140" stroke="#223142"/>';
+  for (let i = 0; i < 49; i++) { const t = rnd(), y = t + (rnd() - .5) * .35; html += `<circle cx="${25 + t * 255}" cy="${135 - Math.max(0, Math.min(1, y)) * 115}" r="3.5" fill="#e8c24a" opacity="0" style="transition:opacity .4s ${i * 25}ms"/>`; }
+  html += '<line x1="25" y1="132" x2="280" y2="22" stroke="#36bcf7" stroke-width="2" stroke-dasharray="4 4"/>';
+  svg.innerHTML = html; requestAnimationFrame(() => svg.querySelectorAll('circle').forEach(c => c.setAttribute('opacity', '.85')));
+  let v = 0; const iv = setInterval(() => { v += .03; if (v >= .81) { v = .81; clearInterval(iv); } $('#rCount').textContent = v.toFixed(2); }, 30);
+}
+
+/* experience accordion */
+document.querySelectorAll('.job').forEach(j => j.onclick = e => { if (e.target.closest('a')) return; j.classList.toggle('open'); });
+
+/* hero counters */
+document.querySelectorAll('.count').forEach(el => {
+  const to = +el.dataset.to, suf = el.dataset.suf; let v = 0;
+  const iv = setInterval(() => { v = Math.min(to, v + Math.max(1, Math.round(to / 30))); el.textContent = v + suf; if (v >= to) clearInterval(iv); }, 40);
+});
+
+/* scroll reveals */
+let skillsShown = false, scatterShown = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (e.target.id === 'skillGrid' && !skillsShown) { skillsShown = true; filterSkills('all'); }
+  if (e.target.id === 'scatter' && !scatterShown) { scatterShown = true; drawScatter(); }
+}), {threshold: .2});
+document.querySelectorAll('.reveal,.ev,#skillGrid,#scatter').forEach(el => io.observe(el));
+
+/* active nav link */
+const secs = [...document.querySelectorAll('section')];
+addEventListener('scroll', () => {
+  const y = scrollY + 120; let id = '';
+  secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
+  document.querySelectorAll('nav ul a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+});
+</script>
+</body>
+</html>
