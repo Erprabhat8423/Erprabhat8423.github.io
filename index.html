@@ -141,7 +141,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:10px;p
 .proj b{color:var(--gold)}
 .cred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .cred{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:18px;transition:transform .2s,box-shadow .2s}
-.cred:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 34px -16px var(--c)}
+.cred:hover .face{border-color:var(--c);box-shadow:0 14px 34px -16px var(--c)}
 .cred span{color:var(--mute);font-size:12px}
 .cred h4{font-size:16px;margin:4px 0}
 .cred p{color:var(--mute);font-size:13px}
@@ -197,6 +197,52 @@ footer .hero-ctas{justify-content:center}
 .sk-stats div{background:#070b10;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .sk-stats b{display:block;font-size:20px}
 .sk-stats span{font-size:11px;color:var(--mute)}
+
+/* credentials: timeline + flip cards */
+.cr-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cr-chip{font:inherit;font-size:13px;background:var(--panel);border:1px solid var(--line);color:var(--mute);border-radius:12px;padding:8px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .2s}
+.cr-chip b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums}
+.cr-chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent))}
+.cr-chip:hover{border-color:var(--c,var(--accent));color:var(--text);transform:translateY(-2px)}
+.cr-chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.cr-chip.on b{color:var(--bg)}
+.cr-tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px;margin-bottom:22px}
+.cr-tl-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.cr-year{font-size:34px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:96px;background:linear-gradient(90deg,var(--bronze),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-tl-top p{color:var(--mute);font-size:13px;flex:1;min-width:200px}
+.cr-track{position:relative;height:58px;margin:0 6px;cursor:pointer;touch-action:none}
+.cr-line{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line);border-radius:2px}
+.cr-fill{position:absolute;left:0;top:26px;height:2px;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));border-radius:2px;box-shadow:0 0 12px rgba(232,194,74,.5)}
+.cr-dot{position:absolute;top:27px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--c);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--c);transition:transform .2s,opacity .3s;z-index:2}
+.cr-dot.off{opacity:.25}
+.cr-dot.hl,.cr-dot:hover{transform:scale(1.8);box-shadow:0 0 0 1px var(--c),0 0 14px var(--c)}
+.cr-head{position:absolute;top:8px;width:2px;height:38px;margin-left:-1px;background:var(--text);border-radius:2px;z-index:3;pointer-events:none}
+.cr-head::after{content:'';position:absolute;left:-6px;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--text);box-shadow:0 0 0 4px rgba(230,237,243,.15)}
+.cr-yrs{position:relative;height:16px;margin:0 6px}
+.cr-yrs span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--mute)}
+.cr-tip{position:absolute;bottom:44px;transform:translateX(-50%);background:#0d141c;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:5}
+.cr-tip.on{opacity:1}
+.cred-grid .cred{background:none;box-shadow:none}
+.cred{padding:0;border-left:0;background:none;border:0;perspective:1000px;cursor:pointer;min-height:176px;transition:opacity .4s,filter .4s,transform .2s}
+.cred.future{opacity:.22;filter:grayscale(1)}
+.cred.hl .face{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 14px 34px -16px var(--c)}
+.cred-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.cred.flip .cred-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s}
+.face.back{transform:rotateY(180deg);background:#0d141c}
+.face .ico{font-size:26px;line-height:1;margin-bottom:6px}
+.face h4{font-size:16px;margin:2px 0}
+.face p{color:var(--mute);font-size:13px}
+.face .more-hint{margin-top:auto;font-size:11px;color:var(--mute);opacity:.7}
+.face.back p{color:var(--text);font-size:13px}
+.face.back .tag{font-size:11px;color:var(--c);text-transform:uppercase;letter-spacing:.12em}
+.cred.ms .face.front::after{content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 40%,rgba(54,188,247,.18) 48%,rgba(232,194,74,.16) 52%,transparent 60%);transform:translateX(-60%);animation:holo 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes holo{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.cred.ms .face.front{background:linear-gradient(135deg,rgba(54,188,247,.08),transparent 55%),var(--panel)}
+.cred.aw .face.front{background:linear-gradient(135deg,rgba(232,194,74,.07),transparent 55%),var(--panel)}
+.confetti{position:absolute;top:40%;left:50%;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:4;animation:conf .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media(max-width:700px){.cr-year{font-size:28px}.cr-chip{padding:7px 11px}}
 
 /* ===== add-ons ===== */
 #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));box-shadow:0 0 10px rgba(232,194,74,.6)}
@@ -507,38 +553,21 @@ button.btn.primary{background:var(--accent);color:#04121b}
   <div class="wrap">
     <div class="kicker mono">Credentials</div>
     <h2>Certifications, awards & education</h2>
-    <p class="sub">Every certification, award and milestone. Filter by type.</p>
-    <div class="tabs" id="credTabs">
-      <button class="tab on" data-f="all">All</button>
-      <button class="tab" data-f="ms">Certifications</button>
-      <button class="tab" data-f="aw">Awards</button>
-      <button class="tab" data-f="ac">Achievements</button>
-      <button class="tab" data-f="co">Courses</button>
-      <button class="tab" data-f="ed">Education</button>
+    <p class="sub">Play the timeline to watch the journey unfold, drag through the years, or click any card to flip it for the story behind it.</p>
+    <div class="cr-chips" id="credTabs"></div>
+    <div class="cr-tl reveal">
+      <div class="cr-tl-top">
+        <div class="cr-year mono" id="crYear">2026</div>
+        <p id="crCaption">Everything so far: 2 Microsoft certifications, 5 awards, a published paper and three degrees.</p>
+        <button class="btn primary sm" id="crPlay">▶ Play my journey</button>
+      </div>
+      <div class="cr-track" id="crTrack">
+        <div class="cr-line"></div><div class="cr-fill" id="crFill"></div><div class="cr-head" id="crHead"></div>
+        <div class="cr-tip mono" id="crTip"></div>
+      </div>
+      <div class="cr-yrs mono" id="crYrs"></div>
     </div>
-    <div class="cred-grid" id="credGrid">
-      <div class="cred ms"><span class="mono">Sep 2026 · Microsoft</span><h4>🎓 SQL AI Developer Associate</h4><p>DP-800 · Microsoft Certified · ID 71A589ACBB91134</p></div>
-      <div class="cred ms"><span class="mono">Feb 2026 · Microsoft</span><h4>🎓 Fabric Data Engineer Associate</h4><p>DP-700 · Microsoft Certified</p></div>
-      <div class="cred aw"><span class="mono">Aug 2026 · ScaleupAlly</span><h4>🏆 Impact Award</h4><p>For data engineering project delivery</p></div>
-      <div class="cred aw"><span class="mono">Mar 2025 · ScaleupAlly</span><h4>⭐ Spot Award</h4><p>ScaleupAlly</p></div>
-      <div class="cred aw"><span class="mono">Mar 2024 · Sort String Solutions</span><h4>🥇 MVP Award</h4><p>Sort String Solutions LLP</p></div>
-      <div class="cred aw"><span class="mono">Apr 2023 · Sort String Solutions</span><h4>🌟 Employee of the Month</h4><p>Sort String Solutions LLP</p></div>
-      <div class="cred aw"><span class="mono">Aug 2020 · MMIT</span><h4>🎖️ Honours, Diploma in CS</h4><p>MMIT, Sant Kabir Nagar</p></div>
-      <div class="cred ac"><span class="mono">Jun 2026 · IJCRM</span><h4>📄 Published research paper</h4><p>"HRS: A Devanagari-Aware Readability Metric for Hindi Text", IJCRM Vol. 5(3), pp. 556–560</p></div>
-      <div class="cred ac"><span class="mono">PyPI · Hugging Face</span><h4>📦 Open-source package</h4><p>hindi-readability on PyPI, with a live Hugging Face Space demo and a Zenodo preprint</p></div>
-      <div class="cred ac"><span class="mono">ScaleupAlly</span><h4>🏗️ 8-source Fabric lakehouse</h4><p>25+ PySpark notebooks shipped for LEGO Group</p></div>
-      <div class="cred ac"><span class="mono">Sort String Solutions</span><h4>📉 47% ops cost reduction</h4><p>HR platform rolled out across 6 client deployments</p></div>
-      <div class="cred ac"><span class="mono">Sort String Solutions</span><h4>🚚 30K+ customers served</h4><p>D2C supply-chain platform with 500+ logistics operations</p></div>
-      <div class="cred co"><span class="mono">Jan 2026 · Udemy</span><h4>Azure Data Factory</h4><p>Data Engineering on Azure and Fabric</p></div>
-      <div class="cred co"><span class="mono">Dec 2025 · Codebasics</span><h4>Databricks</h4><p>Codebasics</p></div>
-      <div class="cred co"><span class="mono">Aug 2025 · Simplilearn</span><h4>RAG &amp; Generative AI</h4><p>Retrieval-Augmented Generation · Generative AI</p></div>
-      <div class="cred co"><span class="mono">2025 · be10X</span><h4>Python with AI · SQL with AI</h4><p>AI for Techies by be10X</p></div>
-      <div class="cred co"><span class="mono">May 2021 · TCA Gurgaon</span><h4>Master in Data Science</h4><p>TCA Gurgaon</p></div>
-      <div class="cred co"><span class="mono">Great Learning</span><h4>Cloud Foundations</h4><p>Great Learning</p></div>
-      <div class="cred ed"><span class="mono">In progress</span><h4>M.Tech, Computer Science</h4><p>Sagar Institute of Technology &amp; Management (AKTU), Noida</p></div>
-      <div class="cred ed"><span class="mono">2021 – 2023</span><h4>B.Tech, Computer Science</h4><p>Seth Vishambhar Nath, Lucknow (AKTU) · 76%</p></div>
-      <div class="cred ed"><span class="mono">2017 – 2020</span><h4>Diploma, Computer Science</h4><p>MMIT, Sant Kabir Nagar (BTEUP) · 82% · Honours</p></div>
-    </div>
+    <div class="cred-grid" id="credGrid"></div>
   </div>
 </section>
 
@@ -862,11 +891,112 @@ function drawScatter() {
   let v = 0; const iv = setInterval(() => { v += .03; if (v >= .81) { v = .81; clearInterval(iv); } $('#rCount').textContent = v.toFixed(2); }, 30);
 }
 
-/* credentials filter */
-document.querySelectorAll('#credTabs .tab').forEach(t => t.onclick = () => {
-  document.querySelectorAll('#credTabs .tab').forEach(x => x.classList.toggle('on', x === t));
-  document.querySelectorAll('#credGrid .cred').forEach(c => c.classList.toggle('hide', t.dataset.f !== 'all' && !c.classList.contains(t.dataset.f)));
-});
+/* credentials: data, flip cards, timeline */
+const CRED = (() => {
+  const T = {ms: ['Certifications', '#36bcf7'], aw: ['Awards', '#e8c24a'], ac: ['Achievements', '#d2a8ff'], co: ['Courses', '#aab6c4'], ed: ['Education', '#3fb950']};
+  // [type, icon, title, sub, when-label, decimal date (null = undated), back text, back tag]
+  const D = [
+    ['ms', '🎓', 'SQL AI Developer Associate', 'DP-800 · Microsoft Certified', 'Sep 2026 · Microsoft', 2026.7, 'Microsoft Certified: SQL AI Developer Associate, exam DP-800. Credential ID 71A589ACBB91134.', 'Microsoft certification'],
+    ['ms', '🎓', 'Fabric Data Engineer Associate', 'DP-700 · Microsoft Certified', 'Feb 2026 · Microsoft', 2026.1, 'Microsoft Certified: Fabric Data Engineer Associate, exam DP-700. It covers ingesting, transforming and serving data in Microsoft Fabric, the platform behind my LEGO and Steve Madden work.', 'Microsoft certification'],
+    ['aw', '🏆', 'Impact Award', 'ScaleupAlly', 'Aug 2026 · ScaleupAlly', 2026.6, 'Recognised at ScaleupAlly for data engineering project delivery on enterprise Fabric lakehouses.', 'Award'],
+    ['aw', '⭐', 'Spot Award', 'ScaleupAlly', 'Mar 2025 · ScaleupAlly', 2025.2, 'On-the-spot recognition at ScaleupAlly, a few months after moving into data engineering.', 'Award'],
+    ['aw', '🥇', 'MVP Award', 'Sort String Solutions LLP', 'Mar 2024 · Sort String', 2024.2, 'Named MVP at Sort String Solutions, the same quarter I stepped up to Assistant Team Lead.', 'Award'],
+    ['aw', '🌟', 'Employee of the Month', 'Sort String Solutions LLP', 'Apr 2023 · Sort String', 2023.3, 'Employee of the Month while building Django products at Sort String Solutions.', 'Award'],
+    ['aw', '🎖️', 'Honours, Diploma in CS', 'MMIT, Sant Kabir Nagar', 'Aug 2020 · MMIT', 2020.6, 'Completed my Diploma in Computer Science with honours (82%).', 'Academic honour'],
+    ['ac', '📄', 'Published research paper', 'IJCRM Vol. 5(3), pp. 556–560', 'Jun 2026 · IJCRM', 2026.45, '"HRS: A Devanagari-Aware Readability Metric for Hindi Text". Pearson r = 0.81 against human judgements on a 49-sentence corpus.', 'Publication'],
+    ['ac', '📦', 'Open-source package', 'hindi-readability on PyPI', '2026 · PyPI · Hugging Face', 2026.2, 'Zero-dependency Python package with three original formulas, a live Hugging Face Space demo and a Zenodo preprint.', 'Open source'],
+    ['ac', '🏗️', '8-source Fabric lakehouse', '25+ PySpark notebooks for LEGO Group', '2025–26 · ScaleupAlly', 2025.6, 'Unified Magento, SAP HANA, GA4, Google Ads, Meta Ads, XpandRetail, iVend POS and budget files in one medallion lakehouse.', 'Delivery'],
+    ['ac', '🚚', '30K+ customers served', 'D2C supply-chain platform', '2024 · Sort String', 2024.6, 'Led the data and application layer of Sales Port: orders, subscriptions, invoicing and 500+ logistics operations.', 'Delivery'],
+    ['ac', '📉', '47% ops cost reduction', 'HR platform across 6 clients', '2021–24 · Sort String', 2022.8, 'Built the data model and ETL for an HR platform. Overtime controls built on its data cut operational costs by 47%.', 'Impact'],
+    ['co', '🔷', 'Azure Data Factory', 'Data Engineering on Azure and Fabric', 'Jan 2026 · Udemy', 2026.0, 'Course: Azure Data Factory for data engineering on Azure and Fabric.', 'Course'],
+    ['co', '🧱', 'Databricks', 'Codebasics', 'Dec 2025 · Codebasics', 2025.9, 'Course: Databricks with Codebasics.', 'Course'],
+    ['co', '🤖', 'RAG & Generative AI', 'Retrieval-Augmented Generation', 'Aug 2025 · Simplilearn', 2025.6, 'Course: Retrieval-Augmented Generation and Generative AI with Simplilearn.', 'Course'],
+    ['co', '🐍', 'Python with AI · SQL with AI', 'AI for Techies by be10X', '2025 · be10X', 2025.4, 'Course: Python with AI and SQL with AI, from AI for Techies by be10X.', 'Course'],
+    ['co', '📊', 'Master in Data Science', 'TCA Gurgaon', 'May 2021 · TCA Gurgaon', 2021.35, 'Master in Data Science certification from TCA Gurgaon.', 'Course'],
+    ['co', '☁️', 'Cloud Foundations', 'Great Learning', 'Great Learning', null, 'Course: Cloud Foundations with Great Learning.', 'Course'],
+    ['ed', '🎓', 'M.Tech, Computer Science', 'Sagar Institute of Technology & Management (AKTU), Noida', 'In progress', 2026.85, 'Postgraduate study alongside full-time work. My NLP research on Hindi readability is part of it.', 'Education'],
+    ['ed', '🎓', 'B.Tech, Computer Science', 'Seth Vishambhar Nath, Lucknow (AKTU) · 76%', '2021 – 2023', 2023.5, 'B.Tech in Computer Science (76%), completed while working as a Python & Django developer.', 'Education'],
+    ['ed', '🎓', 'Diploma, Computer Science', 'MMIT, Sant Kabir Nagar (BTEUP) · 82%', '2017 – 2020', 2020.5, 'Diploma in Computer Science (82%) with honours. Where it all started.', 'Education']
+  ];
+  const e = v => String(v ?? '').replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[m]));
+  const grid = $('#credGrid'), chips = $('#credTabs'), track = $('#crTrack'), tipEl = $('#crTip');
+  const Y0 = 2017, Y1 = 2027, NOW = 2026.93;
+  const pct = y => (y - Y0) / (Y1 - Y0) * 100;
+  let filter = 'all', head = NOW, playing = false;
+
+  grid.innerHTML = D.map(([t, ico, ttl, sub, when, dt, back, tag], i) => `<div class="cred ${t}" data-i="${i}" tabindex="0" role="button" aria-label="${e(ttl)}, click to flip" style="--c:${T[t][1]}"><div class="cred-in">
+    <div class="face front"><div class="ico">${ico}</div><span class="mono" style="color:var(--mute);font-size:12px">${e(when)}</span><h4>${e(ttl)}</h4><p>${e(sub)}</p><span class="more-hint mono">click to flip ↻</span></div>
+    <div class="face back"><span class="tag mono">${e(tag)}</span><h4>${e(ttl)}</h4><p>${e(back)}</p><span class="more-hint mono">click to flip back ↺</span></div>
+  </div></div>`).join('');
+  const cards = [...grid.children];
+
+  const counts = {all: D.length}; D.forEach(d => counts[d[0]] = (counts[d[0]] || 0) + 1);
+  chips.innerHTML = [['all', 'All', '#e6edf3'], ...Object.entries(T).map(([k, v]) => [k, v[0], v[1]])].map(([k, l, c]) => `<button class="cr-chip${k === 'all' ? ' on' : ''}" data-f="${k}" style="--c:${c}"><i></i>${l} <b data-to="${counts[k]}">0</b></button>`).join('');
+  const countUp = () => chips.querySelectorAll('b').forEach(b => { const to = +b.dataset.to; let v = 0; const iv = setInterval(() => { b.textContent = ++v; if (v >= to) clearInterval(iv); }, 600 / to); });
+  new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) { o.disconnect(); countUp(); } }), {threshold: .5}).observe(chips);
+  chips.addEventListener('click', ev => { const b = ev.target.closest('.cr-chip'); if (!b) return; filter = b.dataset.f; chips.querySelectorAll('.cr-chip').forEach(x => x.classList.toggle('on', x === b)); apply(); });
+
+  // timeline dots + year labels
+  const dots = D.map((d, i) => { if (d[5] == null) return null; const el = document.createElement('div'); el.className = 'cr-dot'; el.style.left = pct(d[5]) + '%'; el.style.setProperty('--c', T[d[0]][1]); el.dataset.i = i; track.appendChild(el); return el; });
+  let yrs = ''; for (let y = Y0; y <= 2026; y++) if ((y - Y0) % (innerWidth < 700 ? 3 : 1) === 0) yrs += `<span style="left:${pct(y)}%">${innerWidth < 700 ? "'" + String(y).slice(2) : y}</span>`;
+  $('#crYrs').innerHTML = yrs;
+
+  function apply() {
+    cards.forEach((c, i) => {
+      const d = D[i], show = filter === 'all' || d[0] === filter;
+      c.classList.toggle('hide', !show);
+      c.classList.toggle('future', d[5] != null && d[5] > head + .001);
+      if (dots[i]) dots[i].classList.toggle('off', !show || d[5] > head + .001);
+    });
+    $('#crFill').style.width = pct(head) + '%'; $('#crHead').style.left = pct(head) + '%';
+    const yr = Math.min(2026, Math.floor(head)); $('#crYear').textContent = head >= NOW - .01 ? 'Now' : yr;
+    const got = D.filter(d => d[5] == null || d[5] <= head);
+    const c = k => got.filter(d => d[0] === k).length;
+    $('#crCaption').textContent = head >= NOW - .01 ? 'Everything so far: 2 Microsoft certifications, 5 awards, a published paper and three qualifications.' : `By ${yr}: ${c('ed')} qualification${c('ed') === 1 ? '' : 's'}, ${c('aw')} award${c('aw') === 1 ? '' : 's'}, ${c('co')} course${c('co') === 1 ? '' : 's'}, ${c('ms')} Microsoft cert${c('ms') === 1 ? '' : 's'}.`;
+  }
+  // scrubbing
+  const setFromX = x => { const r = track.getBoundingClientRect(); head = Math.max(Y0, Math.min(NOW, Y0 + (x - r.left) / r.width * (Y1 - Y0))); apply(); };
+  let scrub = false;
+  track.addEventListener('pointerdown', ev => { stop(); scrub = true; track.setPointerCapture(ev.pointerId); setFromX(ev.clientX); });
+  track.addEventListener('pointermove', ev => {
+    if (scrub) setFromX(ev.clientX);
+    const dot = ev.target.closest('.cr-dot');
+    cards.forEach(c => c.classList.remove('hl')); dots.forEach(d => d && d.classList.remove('hl'));
+    if (dot) { const i = +dot.dataset.i; cards[i].classList.add('hl'); dot.classList.add('hl'); tipEl.textContent = `${D[i][1]} ${D[i][2]} · ${D[i][4]}`; tipEl.style.left = dot.style.left; tipEl.classList.add('on'); } else tipEl.classList.remove('on');
+  });
+  const endScrub = () => { scrub = false; };
+  track.addEventListener('pointerup', endScrub); track.addEventListener('pointercancel', endScrub);
+  track.addEventListener('pointerleave', () => { tipEl.classList.remove('on'); cards.forEach(c => c.classList.remove('hl')); dots.forEach(d => d && d.classList.remove('hl')); });
+  // card hover ↔ dot highlight
+  grid.addEventListener('pointerover', ev => { const c = ev.target.closest('.cred'); dots.forEach(d => d && d.classList.remove('hl')); if (c && dots[+c.dataset.i]) dots[+c.dataset.i].classList.add('hl'); });
+  // play
+  let raf = 0;
+  function stop() { playing = false; cancelAnimationFrame(raf); $('#crPlay').textContent = '▶ Play my journey'; }
+  function play() {
+    if (playing) return stop();
+    playing = true; $('#crPlay').textContent = '❚❚ Pause';
+    if (head >= NOW - .01) head = Y0;
+    let last = 0;
+    const tick = t => { if (!playing) return; const dt = last ? (t - last) / 1000 : 0; last = t; const before = head; head = Math.min(NOW, head + dt * 1.45);
+      D.forEach((d, i) => { if (d[5] != null && d[5] > before && d[5] <= head && (filter === 'all' || d[0] === filter)) pop(cards[i]); });
+      apply(); if (head >= NOW) stop(); else raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+  }
+  $('#crPlay').onclick = play;
+  // flip + confetti
+  function burst(card) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#e8c24a', '#36bcf7', '#3fb950', '#d2a8ff', '#ff7b72', '#c98a4b'];
+    for (let k = 0; k < 22; k++) { const p = document.createElement('i'); p.className = 'confetti'; const a = Math.random() * 6.28, d = 60 + Math.random() * 90;
+      p.style.cssText = `background:${cols[k % cols.length]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 30}px;--rot:${Math.random() * 720 - 360}deg`; card.appendChild(p); setTimeout(() => p.remove(), 950); }
+  }
+  function pop(card) { card.animate([{transform: 'scale(.92)'}, {transform: 'scale(1.04)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'}); if (card.classList.contains('aw') || card.classList.contains('ms')) burst(card); }
+  function flip(card) { const was = card.classList.contains('flip'); card.classList.toggle('flip'); if (!was && (card.classList.contains('aw') || card.classList.contains('ms'))) burst(card); }
+  grid.addEventListener('click', ev => { const c = ev.target.closest('.cred'); if (c) flip(c); });
+  grid.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('cred')) { ev.preventDefault(); flip(ev.target); } });
+  apply();
+  return {play};
+})();
 
 /* experience accordion */
 document.querySelectorAll('.job').forEach(j => j.onclick = e => { if (e.target.closest('a')) return; j.classList.toggle('open'); });
